@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "PS4 Route",
+    "slug": "ps4-route",
+    "version": "0.1.0",
+    "scheme": "ps4route",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "at.ps4route.app"
+    },
+    "android": {
+      "package": "at.ps4route.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0F14",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "PS4 Route nutzt den Handystandort als Start, wenn der Autostandort fehlt."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

@@ -1,0 +1,3706 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "PS4 Route",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "tags": [
+     "misc"
+    ],
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Health Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/vehicle/status": {
+   "get": {
+    "tags": [
+     "vehicle"
+    ],
+    "summary": "Vehicle Status",
+    "operationId": "vehicle_status_vehicle_status_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "refresh",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Refresh"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VehicleStatus"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/vehicle/status/manual": {
+   "post": {
+    "tags": [
+     "vehicle"
+    ],
+    "summary": "Manual Soc",
+    "operationId": "manual_soc_vehicle_status_manual_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ManualSocRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VehicleStatus"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/vehicle/profile": {
+   "get": {
+    "tags": [
+     "vehicle"
+    ],
+    "summary": "Vehicle Profile",
+    "operationId": "vehicle_profile_vehicle_profile_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VehicleProfile"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/dev/mock-vehicle": {
+   "post": {
+    "tags": [
+     "vehicle"
+    ],
+    "summary": "Set Mock Vehicle",
+    "description": "Mock mode only: change the simulated car and record a snapshot immediately.",
+    "operationId": "set_mock_vehicle_dev_mock_vehicle_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MockVehicleRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VehicleStatus"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/vehicle/target-soc": {
+   "post": {
+    "tags": [
+     "vehicle"
+    ],
+    "summary": "Set Target Soc",
+    "description": "Optional write access, off unless FEATURE_SET_TARGET_SOC=true.",
+    "operationId": "set_target_soc_vehicle_target_soc_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TargetSocBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Set Target Soc Vehicle Target Soc Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/plans": {
+   "post": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Create Plan",
+    "operationId": "create_plan_plans_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/plans/{plan_id}": {
+   "get": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Get Plan",
+    "operationId": "get_plan_plans__plan_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/versions": {
+   "get": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Plan Versions",
+    "operationId": "plan_versions_plans__plan_id__versions_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/PlanVersion"
+         },
+         "title": "Response Plan Versions Plans  Plan Id  Versions Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/replan": {
+   "post": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Replan",
+    "operationId": "replan_plans__plan_id__replan_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReplanRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/activate": {
+   "post": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Activate",
+    "operationId": "activate_plans__plan_id__activate_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/deactivate": {
+   "post": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Deactivate",
+    "operationId": "deactivate_plans__plan_id__deactivate_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/stops/{index}/pin": {
+   "post": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Pin",
+    "operationId": "pin_plans__plan_id__stops__index__pin_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     },
+     {
+      "name": "index",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Index"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PinBody"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/stops/{index}/unpin": {
+   "post": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Unpin",
+    "operationId": "unpin_plans__plan_id__stops__index__unpin_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     },
+     {
+      "name": "index",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Index"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/chargers/{charger_id}/exclude": {
+   "post": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Exclude",
+    "operationId": "exclude_plans__plan_id__chargers__charger_id__exclude_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     },
+     {
+      "name": "charger_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Charger Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/accept": {
+   "post": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Accept",
+    "description": "Adopt an assistant proposal as the new current version.",
+    "operationId": "accept_plans__plan_id__accept_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/discard": {
+   "post": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Discard",
+    "operationId": "discard_plans__plan_id__discard_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/diff": {
+   "get": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Plan Diff",
+    "operationId": "plan_diff_plans__plan_id__diff_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     },
+     {
+      "name": "base",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Base"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PlanDiff"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/plans/{plan_id}/live": {
+   "get": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Plan Live",
+    "operationId": "plan_live_plans__plan_id__live_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LiveState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/maps-link/{plan_id}": {
+   "get": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Maps Link",
+    "operationId": "maps_link_maps_link__plan_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     },
+     {
+      "name": "part",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Part"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MapsLinks"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/destinations/recent": {
+   "get": {
+    "tags": [
+     "plans"
+    ],
+    "summary": "Recent Destinations",
+    "operationId": "recent_destinations_destinations_recent_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "type": "array",
+         "title": "Response Recent Destinations Destinations Recent Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/chargers": {
+   "get": {
+    "tags": [
+     "chargers"
+    ],
+    "summary": "Chargers Bbox",
+    "operationId": "chargers_bbox_chargers_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "bbox",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "south,west,north,east",
+       "title": "Bbox"
+      },
+      "description": "south,west,north,east"
+     },
+     {
+      "name": "min_kw",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number",
+       "default": 0,
+       "title": "Min Kw"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ChargerWithAvailability"
+         },
+         "title": "Response Chargers Bbox Chargers Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/chargers/along": {
+   "get": {
+    "tags": [
+     "chargers"
+    ],
+    "summary": "Chargers Along",
+    "operationId": "chargers_along_chargers_along_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     },
+     {
+      "name": "leg",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Leg"
+      }
+     },
+     {
+      "name": "corridor_km",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number",
+       "default": 5,
+       "title": "Corridor Km"
+      }
+     },
+     {
+      "name": "min_kw",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Min Kw"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ChargerWithAvailability"
+         },
+         "title": "Response Chargers Along Chargers Along Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/chargers/{charger_id}": {
+   "get": {
+    "tags": [
+     "chargers"
+    ],
+    "summary": "Charger Detail",
+    "operationId": "charger_detail_chargers__charger_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "charger_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Charger Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChargerDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/places/near": {
+   "get": {
+    "tags": [
+     "chargers"
+    ],
+    "summary": "Places Near",
+    "operationId": "places_near_places_near_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "lat",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "title": "Lat"
+      }
+     },
+     {
+      "name": "lon",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "title": "Lon"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Q"
+      }
+     },
+     {
+      "name": "radius_m",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number",
+       "default": 300,
+       "title": "Radius M"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Place"
+         },
+         "title": "Response Places Near Places Near Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/geocode": {
+   "get": {
+    "tags": [
+     "chargers"
+    ],
+    "summary": "Geocode",
+    "operationId": "geocode_geocode_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/NamedPoint"
+         },
+         "title": "Response Geocode Geocode Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/assistant/messages": {
+   "post": {
+    "tags": [
+     "assistant"
+    ],
+    "summary": "Assistant Message",
+    "description": "Server-sent events: text (delta), tool (status), proposal (plan id + diff), done, error.",
+    "operationId": "assistant_message_assistant_messages_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AssistantMessageRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/assistant/conversations/{plan_id}": {
+   "get": {
+    "tags": [
+     "assistant"
+    ],
+    "summary": "Conversation",
+    "operationId": "conversation_assistant_conversations__plan_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "plan_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Plan Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Conversation Assistant Conversations  Plan Id  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/providers/status": {
+   "get": {
+    "tags": [
+     "misc"
+    ],
+    "summary": "Providers Status",
+    "operationId": "providers_status_providers_status_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ProviderStatus"
+         },
+         "type": "array",
+         "title": "Response Providers Status Providers Status Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Alternative": {
+    "properties": {
+     "charger": {
+      "$ref": "#/components/schemas/Charger"
+     },
+     "power_kw": {
+      "type": "number",
+      "title": "Power Kw"
+     },
+     "delta_minutes": {
+      "type": "number",
+      "title": "Delta Minutes"
+     },
+     "detour_km": {
+      "type": "number",
+      "title": "Detour Km"
+     },
+     "availability": {
+      "$ref": "#/components/schemas/Availability"
+     }
+    },
+    "type": "object",
+    "required": [
+     "charger",
+     "power_kw",
+     "delta_minutes",
+     "detour_km",
+     "availability"
+    ],
+    "title": "Alternative"
+   },
+   "AssistantMessageRequest": {
+    "properties": {
+     "plan_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Id"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "AssistantMessageRequest"
+   },
+   "Availability": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "free",
+       "busy",
+       "out_of_service",
+       "unknown"
+      ],
+      "title": "Status",
+      "default": "unknown"
+     },
+     "available": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Available"
+     },
+     "total": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total"
+     },
+     "out_of_service": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Out Of Service"
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     },
+     "age_minutes": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Age Minutes"
+     },
+     "probable": {
+      "type": "boolean",
+      "title": "Probable",
+      "default": false
+     },
+     "relevant": {
+      "type": "boolean",
+      "title": "Relevant",
+      "default": true
+     }
+    },
+    "type": "object",
+    "title": "Availability"
+   },
+   "Charger": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceRef"
+      },
+      "type": "array",
+      "title": "Sources"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "operator": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Operator"
+     },
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     },
+     "address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "connectors": {
+      "items": {
+       "$ref": "#/components/schemas/Connector"
+      },
+      "type": "array",
+      "title": "Connectors",
+      "default": []
+     },
+     "availability_updated_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Availability Updated At"
+     },
+     "is_24_7": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is 24 7"
+     },
+     "access_note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Access Note"
+     },
+     "amenities_nearby": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amenities Nearby"
+     },
+     "compatible": {
+      "type": "boolean",
+      "title": "Compatible",
+      "description": "Has a plug the Polestar 4 can use (CCS2 for DC, Type 2 for AC).",
+      "readOnly": true
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "sources",
+     "name",
+     "lat",
+     "lon",
+     "compatible"
+    ],
+    "title": "Charger"
+   },
+   "ChargerDetail": {
+    "properties": {
+     "charger": {
+      "$ref": "#/components/schemas/Charger"
+     },
+     "availability": {
+      "$ref": "#/components/schemas/Availability"
+     },
+     "amenities": {
+      "items": {
+       "$ref": "#/components/schemas/Place"
+      },
+      "type": "array",
+      "title": "Amenities"
+     },
+     "usable_for_routing": {
+      "type": "boolean",
+      "title": "Usable For Routing"
+     }
+    },
+    "type": "object",
+    "required": [
+     "charger",
+     "availability",
+     "amenities",
+     "usable_for_routing"
+    ],
+    "title": "ChargerDetail"
+   },
+   "ChargerWithAvailability": {
+    "properties": {
+     "charger": {
+      "$ref": "#/components/schemas/Charger"
+     },
+     "availability": {
+      "$ref": "#/components/schemas/Availability"
+     }
+    },
+    "type": "object",
+    "required": [
+     "charger",
+     "availability"
+    ],
+    "title": "ChargerWithAvailability"
+   },
+   "Connector": {
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "CCS2",
+       "TYPE2",
+       "CHADEMO",
+       "OTHER"
+      ],
+      "title": "Type"
+     },
+     "max_kw": {
+      "type": "number",
+      "title": "Max Kw"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count",
+      "default": 1
+     },
+     "available_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Available Count"
+     },
+     "out_of_service_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Out Of Service Count"
+     }
+    },
+    "type": "object",
+    "required": [
+     "type",
+     "max_kw"
+    ],
+    "title": "Connector"
+   },
+   "ExcludedCharger": {
+    "properties": {
+     "charger_id": {
+      "type": "string",
+      "title": "Charger Id"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     }
+    },
+    "type": "object",
+    "required": [
+     "charger_id",
+     "lat",
+     "lon"
+    ],
+    "title": "ExcludedCharger"
+   },
+   "ForecastPoint": {
+    "properties": {
+     "km": {
+      "type": "number",
+      "title": "Km"
+     },
+     "soc_percent": {
+      "type": "number",
+      "title": "Soc Percent"
+     }
+    },
+    "type": "object",
+    "required": [
+     "km",
+     "soc_percent"
+    ],
+    "title": "ForecastPoint"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "LatLon": {
+    "properties": {
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     }
+    },
+    "type": "object",
+    "required": [
+     "lat",
+     "lon"
+    ],
+    "title": "LatLon"
+   },
+   "Leg": {
+    "properties": {
+     "index": {
+      "type": "integer",
+      "title": "Index"
+     },
+     "from_name": {
+      "type": "string",
+      "title": "From Name"
+     },
+     "to_name": {
+      "type": "string",
+      "title": "To Name"
+     },
+     "distance_km": {
+      "type": "number",
+      "title": "Distance Km"
+     },
+     "drive_minutes": {
+      "type": "number",
+      "title": "Drive Minutes"
+     },
+     "start_soc_percent": {
+      "type": "number",
+      "title": "Start Soc Percent"
+     },
+     "arrival_soc_percent": {
+      "type": "number",
+      "title": "Arrival Soc Percent"
+     },
+     "polyline": {
+      "type": "string",
+      "title": "Polyline"
+     }
+    },
+    "type": "object",
+    "required": [
+     "index",
+     "from_name",
+     "to_name",
+     "distance_km",
+     "drive_minutes",
+     "start_soc_percent",
+     "arrival_soc_percent",
+     "polyline"
+    ],
+    "title": "Leg"
+   },
+   "LiveAlert": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "enum": [
+       "soc_below_forecast",
+       "next_stop_below_min",
+       "next_stop_unavailable"
+      ],
+      "title": "Code"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "LiveAlert"
+   },
+   "LiveState": {
+    "properties": {
+     "plan_id": {
+      "type": "string",
+      "title": "Plan Id"
+     },
+     "active": {
+      "type": "boolean",
+      "title": "Active"
+     },
+     "checked_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Checked At"
+     },
+     "km_along_route": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Km Along Route"
+     },
+     "actual_soc_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actual Soc Percent"
+     },
+     "predicted_soc_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Predicted Soc Percent"
+     },
+     "deviation_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deviation Percent"
+     },
+     "next_stop_index": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Stop Index"
+     },
+     "predicted_arrival_soc_next_stop": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Predicted Arrival Soc Next Stop"
+     },
+     "alerts": {
+      "items": {
+       "$ref": "#/components/schemas/LiveAlert"
+      },
+      "type": "array",
+      "title": "Alerts",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "plan_id",
+     "active"
+    ],
+    "title": "LiveState"
+   },
+   "ManualSocRequest": {
+    "properties": {
+     "soc_percent": {
+      "type": "number",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Soc Percent"
+     }
+    },
+    "type": "object",
+    "required": [
+     "soc_percent"
+    ],
+    "title": "ManualSocRequest"
+   },
+   "MapsLink": {
+    "properties": {
+     "url": {
+      "type": "string",
+      "title": "Url"
+     },
+     "part": {
+      "type": "integer",
+      "title": "Part"
+     },
+     "parts": {
+      "type": "integer",
+      "title": "Parts"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "waypoints": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Waypoints"
+     }
+    },
+    "type": "object",
+    "required": [
+     "url",
+     "part",
+     "parts",
+     "label",
+     "waypoints"
+    ],
+    "title": "MapsLink"
+   },
+   "MapsLinks": {
+    "properties": {
+     "links": {
+      "items": {
+       "$ref": "#/components/schemas/MapsLink"
+      },
+      "type": "array",
+      "title": "Links"
+     },
+     "next_stop": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MapsLink"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "links",
+     "next_stop"
+    ],
+    "title": "MapsLinks"
+   },
+   "MockVehicleRequest": {
+    "properties": {
+     "soc_percent": {
+      "type": "number",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Soc Percent"
+     },
+     "lat": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lat"
+     },
+     "lon": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lon"
+     },
+     "charging_state": {
+      "type": "string",
+      "enum": [
+       "not_connected",
+       "connected",
+       "charging",
+       "complete",
+       "error",
+       "unknown"
+      ],
+      "title": "Charging State",
+      "default": "not_connected"
+     }
+    },
+    "type": "object",
+    "required": [
+     "soc_percent"
+    ],
+    "title": "MockVehicleRequest"
+   },
+   "NamedPoint": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "lat",
+     "lon"
+    ],
+    "title": "NamedPoint"
+   },
+   "PinBody": {
+    "properties": {
+     "charge_to_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Charge To Percent"
+     }
+    },
+    "type": "object",
+    "title": "PinBody"
+   },
+   "PinnedStop": {
+    "properties": {
+     "charger_id": {
+      "type": "string",
+      "title": "Charger Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     },
+     "charge_to_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Charge To Percent"
+     },
+     "soft": {
+      "type": "boolean",
+      "title": "Soft",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "charger_id",
+     "name",
+     "lat",
+     "lon"
+    ],
+    "title": "PinnedStop"
+   },
+   "Place": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     },
+     "address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "distance_m": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Distance M"
+     },
+     "open_at_arrival": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Open At Arrival"
+     },
+     "types": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Types",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "source",
+     "name",
+     "lat",
+     "lon"
+    ],
+    "title": "Place"
+   },
+   "Plan": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "root_id": {
+      "type": "string",
+      "title": "Root Id"
+     },
+     "parent_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version",
+      "default": 1
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "current",
+       "proposed",
+       "discarded",
+       "superseded"
+      ],
+      "title": "Status",
+      "default": "current"
+     },
+     "active": {
+      "type": "boolean",
+      "title": "Active",
+      "default": false
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "request": {
+      "$ref": "#/components/schemas/PlanRequest"
+     },
+     "feasible": {
+      "type": "boolean",
+      "title": "Feasible"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PlanError"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "origin": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/NamedPoint"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "destination": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/NamedPoint"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "start_soc_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Start Soc Percent"
+     },
+     "depart_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Depart At"
+     },
+     "arrive_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Arrive At"
+     },
+     "total_distance_km": {
+      "type": "number",
+      "title": "Total Distance Km",
+      "default": 0
+     },
+     "drive_minutes": {
+      "type": "number",
+      "title": "Drive Minutes",
+      "default": 0
+     },
+     "charge_minutes": {
+      "type": "number",
+      "title": "Charge Minutes",
+      "default": 0
+     },
+     "total_minutes": {
+      "type": "number",
+      "title": "Total Minutes",
+      "default": 0
+     },
+     "arrival_soc_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Arrival Soc Percent"
+     },
+     "polyline": {
+      "type": "string",
+      "title": "Polyline",
+      "default": ""
+     },
+     "legs": {
+      "items": {
+       "$ref": "#/components/schemas/Leg"
+      },
+      "type": "array",
+      "title": "Legs",
+      "default": []
+     },
+     "stops": {
+      "items": {
+       "$ref": "#/components/schemas/Stop"
+      },
+      "type": "array",
+      "title": "Stops",
+      "default": []
+     },
+     "forecast": {
+      "items": {
+       "$ref": "#/components/schemas/ForecastPoint"
+      },
+      "type": "array",
+      "title": "Forecast",
+      "default": []
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Assumptions",
+      "default": []
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings",
+      "default": []
+     },
+     "sources": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Sources",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "root_id",
+     "created_at",
+     "request",
+     "feasible",
+     "depart_at"
+    ],
+    "title": "Plan"
+   },
+   "PlanDiff": {
+    "properties": {
+     "base_plan_id": {
+      "type": "string",
+      "title": "Base Plan Id"
+     },
+     "proposed_plan_id": {
+      "type": "string",
+      "title": "Proposed Plan Id"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary"
+     },
+     "stops_delta": {
+      "type": "integer",
+      "title": "Stops Delta"
+     },
+     "delta_total_minutes": {
+      "type": "number",
+      "title": "Delta Total Minutes"
+     },
+     "delta_arrival_soc_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Delta Arrival Soc Percent"
+     },
+     "base_arrival_soc_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Base Arrival Soc Percent"
+     },
+     "proposed_arrival_soc_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proposed Arrival Soc Percent"
+     },
+     "changes": {
+      "items": {
+       "$ref": "#/components/schemas/StopChange"
+      },
+      "type": "array",
+      "title": "Changes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "base_plan_id",
+     "proposed_plan_id",
+     "summary",
+     "stops_delta",
+     "delta_total_minutes",
+     "delta_arrival_soc_percent",
+     "base_arrival_soc_percent",
+     "proposed_arrival_soc_percent",
+     "changes"
+    ],
+    "title": "PlanDiff"
+   },
+   "PlanError": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "suggestions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Suggestions",
+      "default": []
+     },
+     "candidates": {
+      "items": {
+       "$ref": "#/components/schemas/NamedPoint"
+      },
+      "type": "array",
+      "title": "Candidates",
+      "default": []
+     },
+     "nearby_chargers": {
+      "items": {
+       "$ref": "#/components/schemas/Charger"
+      },
+      "type": "array",
+      "title": "Nearby Chargers",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "PlanError"
+   },
+   "PlanRequest": {
+    "properties": {
+     "origin": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Waypoint"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "phone_location": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LatLon"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "destination": {
+      "$ref": "#/components/schemas/Waypoint"
+     },
+     "via": {
+      "items": {
+       "$ref": "#/components/schemas/Waypoint"
+      },
+      "type": "array",
+      "title": "Via",
+      "default": []
+     },
+     "start_soc_percent": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Start Soc Percent"
+     },
+     "depart_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Depart At"
+     },
+     "preferences": {
+      "$ref": "#/components/schemas/Preferences",
+      "default": {
+       "min_soc_at_stop_percent": 10.0,
+       "min_soc_at_destination_percent": 15.0,
+       "max_charge_to_percent": 80.0,
+       "min_charger_power_kw": 100.0,
+       "preferred_operators": [],
+       "avoided_operators": [],
+       "avoid_tolls": false,
+       "avoid_ferries": false,
+       "avoid_motorways": false,
+       "speed_factor": 1.0,
+       "charger_at_destination": false
+      }
+     },
+     "pinned_stops": {
+      "items": {
+       "$ref": "#/components/schemas/PinnedStop"
+      },
+      "type": "array",
+      "title": "Pinned Stops",
+      "default": []
+     },
+     "excluded_chargers": {
+      "items": {
+       "$ref": "#/components/schemas/ExcludedCharger"
+      },
+      "type": "array",
+      "title": "Excluded Chargers",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "destination"
+    ],
+    "title": "PlanRequest"
+   },
+   "PlanVersion": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "arrival_soc_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Arrival Soc Percent"
+     },
+     "total_minutes": {
+      "type": "number",
+      "title": "Total Minutes"
+     },
+     "stops": {
+      "type": "integer",
+      "title": "Stops"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "status",
+     "created_at",
+     "arrival_soc_percent",
+     "total_minutes",
+     "stops"
+    ],
+    "title": "PlanVersion"
+   },
+   "Preferences": {
+    "properties": {
+     "min_soc_at_stop_percent": {
+      "type": "number",
+      "maximum": 50.0,
+      "minimum": 0.0,
+      "title": "Min Soc At Stop Percent",
+      "default": 10
+     },
+     "min_soc_at_destination_percent": {
+      "type": "number",
+      "maximum": 90.0,
+      "minimum": 0.0,
+      "title": "Min Soc At Destination Percent",
+      "default": 15
+     },
+     "max_charge_to_percent": {
+      "type": "number",
+      "maximum": 100.0,
+      "minimum": 30.0,
+      "title": "Max Charge To Percent",
+      "default": 80
+     },
+     "min_charger_power_kw": {
+      "type": "number",
+      "maximum": 400.0,
+      "minimum": 3.0,
+      "title": "Min Charger Power Kw",
+      "default": 100
+     },
+     "preferred_operators": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Preferred Operators",
+      "default": []
+     },
+     "avoided_operators": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Avoided Operators",
+      "default": []
+     },
+     "avoid_tolls": {
+      "type": "boolean",
+      "title": "Avoid Tolls",
+      "default": false
+     },
+     "avoid_ferries": {
+      "type": "boolean",
+      "title": "Avoid Ferries",
+      "default": false
+     },
+     "avoid_motorways": {
+      "type": "boolean",
+      "title": "Avoid Motorways",
+      "default": false
+     },
+     "speed_factor": {
+      "type": "number",
+      "maximum": 1.3,
+      "minimum": 0.7,
+      "title": "Speed Factor",
+      "default": 1.0
+     },
+     "outside_temp_c": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outside Temp C"
+     },
+     "charger_at_destination": {
+      "type": "boolean",
+      "title": "Charger At Destination",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "Preferences"
+   },
+   "ProviderStatus": {
+    "properties": {
+     "slot": {
+      "type": "string",
+      "title": "Slot"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "ok": {
+      "type": "boolean",
+      "title": "Ok"
+     },
+     "last_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Error"
+     },
+     "last_error_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Error At"
+     },
+     "last_ok_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Ok At"
+     },
+     "calls_today": {
+      "type": "integer",
+      "title": "Calls Today",
+      "default": 0
+     },
+     "daily_limit": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Daily Limit"
+     }
+    },
+    "type": "object",
+    "required": [
+     "slot",
+     "name",
+     "ok"
+    ],
+    "title": "ProviderStatus"
+   },
+   "ReplanRequest": {
+    "properties": {
+     "from_current_position": {
+      "type": "boolean",
+      "title": "From Current Position",
+      "default": true
+     },
+     "phone_location": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LatLon"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "title": "ReplanRequest"
+   },
+   "SourceRef": {
+    "properties": {
+     "provider": {
+      "type": "string",
+      "title": "Provider"
+     },
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "availability_updated_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Availability Updated At"
+     },
+     "available_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Available Count"
+     },
+     "total_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total Count"
+     }
+    },
+    "type": "object",
+    "required": [
+     "provider",
+     "id"
+    ],
+    "title": "SourceRef"
+   },
+   "Stop": {
+    "properties": {
+     "index": {
+      "type": "integer",
+      "title": "Index"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "charge",
+       "via"
+      ],
+      "title": "Kind",
+      "default": "charge"
+     },
+     "charger": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Charger"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     },
+     "connector_type": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "CCS2",
+         "TYPE2",
+         "CHADEMO",
+         "OTHER"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Connector Type"
+     },
+     "power_kw": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Power Kw"
+     },
+     "arrival_soc_percent": {
+      "type": "number",
+      "title": "Arrival Soc Percent"
+     },
+     "departure_soc_percent": {
+      "type": "number",
+      "title": "Departure Soc Percent"
+     },
+     "charge_minutes": {
+      "type": "number",
+      "title": "Charge Minutes",
+      "default": 0
+     },
+     "arrival_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Arrival At"
+     },
+     "departure_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Departure At"
+     },
+     "distance_from_start_km": {
+      "type": "number",
+      "title": "Distance From Start Km"
+     },
+     "availability": {
+      "$ref": "#/components/schemas/Availability",
+      "default": {
+       "status": "unknown",
+       "probable": false,
+       "relevant": true
+      }
+     },
+     "alternatives": {
+      "items": {
+       "$ref": "#/components/schemas/Alternative"
+      },
+      "type": "array",
+      "title": "Alternatives",
+      "default": []
+     },
+     "pinned": {
+      "type": "boolean",
+      "title": "Pinned",
+      "default": false
+     },
+     "inserted_by_planner": {
+      "type": "boolean",
+      "title": "Inserted By Planner",
+      "default": false
+     },
+     "replaced_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Replaced Reason"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "index",
+     "name",
+     "lat",
+     "lon",
+     "arrival_soc_percent",
+     "departure_soc_percent",
+     "arrival_at",
+     "departure_at",
+     "distance_from_start_km"
+    ],
+    "title": "Stop"
+   },
+   "StopChange": {
+    "properties": {
+     "change": {
+      "type": "string",
+      "enum": [
+       "added",
+       "removed",
+       "moved",
+       "changed"
+      ],
+      "title": "Change"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "detail": {
+      "type": "string",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "required": [
+     "change",
+     "name",
+     "detail"
+    ],
+    "title": "StopChange"
+   },
+   "TargetSocBody": {
+    "properties": {
+     "percent": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 50.0,
+      "title": "Percent"
+     }
+    },
+    "type": "object",
+    "required": [
+     "percent"
+    ],
+    "title": "TargetSocBody"
+   },
+   "TempSurcharge": {
+    "properties": {
+     "below_c": {
+      "type": "number",
+      "title": "Below C"
+     },
+     "percent": {
+      "type": "number",
+      "title": "Percent"
+     }
+    },
+    "type": "object",
+    "required": [
+     "below_c",
+     "percent"
+    ],
+    "title": "TempSurcharge"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "VehicleProfile": {
+    "properties": {
+     "variant": {
+      "type": "string",
+      "title": "Variant"
+     },
+     "model_year": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Year"
+     },
+     "gross_capacity_kwh": {
+      "type": "number",
+      "title": "Gross Capacity Kwh"
+     },
+     "usable_capacity_kwh": {
+      "type": "number",
+      "title": "Usable Capacity Kwh"
+     },
+     "max_dc_kw": {
+      "type": "number",
+      "title": "Max Dc Kw"
+     },
+     "max_ac_kw": {
+      "type": "number",
+      "title": "Max Ac Kw"
+     },
+     "connectors": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Connectors"
+     },
+     "charge_curve": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "title": "Charge Curve"
+     },
+     "consumption_kwh_per_100km": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Consumption Kwh Per 100Km"
+     },
+     "auxiliary_kw": {
+      "type": "number",
+      "title": "Auxiliary Kw",
+      "default": 0.8
+     },
+     "charging_overhead_min": {
+      "type": "number",
+      "title": "Charging Overhead Min",
+      "default": 2
+     },
+     "temperature_surcharge": {
+      "items": {
+       "$ref": "#/components/schemas/TempSurcharge"
+      },
+      "type": "array",
+      "title": "Temperature Surcharge",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "variant",
+     "gross_capacity_kwh",
+     "usable_capacity_kwh",
+     "max_dc_kw",
+     "max_ac_kw",
+     "connectors",
+     "charge_curve",
+     "consumption_kwh_per_100km"
+    ],
+    "title": "VehicleProfile"
+   },
+   "VehicleStatus": {
+    "properties": {
+     "soc_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Soc Percent"
+     },
+     "range_km": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Range Km"
+     },
+     "charging_state": {
+      "type": "string",
+      "enum": [
+       "not_connected",
+       "connected",
+       "charging",
+       "complete",
+       "error",
+       "unknown"
+      ],
+      "title": "Charging State",
+      "default": "unknown"
+     },
+     "charge_power_kw": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Charge Power Kw"
+     },
+     "target_soc_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target Soc Percent"
+     },
+     "minutes_to_target": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Minutes To Target"
+     },
+     "location": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LatLon"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "location_measured_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Location Measured At"
+     },
+     "online": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Online"
+     },
+     "offline_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Offline Reason"
+     },
+     "outside_temp_c": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outside Temp C"
+     },
+     "measured_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Measured At"
+     },
+     "fetched_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fetched At"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "polestar",
+       "mock",
+       "manual"
+      ],
+      "title": "Source",
+      "default": "mock"
+     },
+     "age_minutes": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Age Minutes"
+     },
+     "stale": {
+      "type": "boolean",
+      "title": "Stale",
+      "default": false
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings",
+      "default": []
+     },
+     "last_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Error"
+     }
+    },
+    "type": "object",
+    "required": [
+     "soc_percent"
+    ],
+    "title": "VehicleStatus"
+   },
+   "Waypoint": {
+    "properties": {
+     "query": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Query"
+     },
+     "lat": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lat"
+     },
+     "lon": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lon"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "title": "Waypoint",
+    "description": "Either a free-text query or coordinates (or both, coordinates win)."
+   }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ }
+}
