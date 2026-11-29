@@ -1,13 +1,16 @@
 """Live mode: compare real SoC with the forecast at the car's position."""
 
+import time
+
 from app.charger_service import availability
 from app.context import AppContext
 from app.db import utcnow
 from app.geo import decode_polyline, project
-from app.models import LiveAlert, LiveState, Plan, VehicleStatus
+from app.models import Charger, LiveAlert, LiveState, Plan, VehicleStatus
 from app.planner.core import predicted_soc
 
 DEVIATION_ALERT_PP = 5.0
+AVAILABILITY_REFRESH_S = 600  # live availability of the next stop costs a paid request
 
 
 async def check(ctx: AppContext, plan: Plan, status: VehicleStatus) -> LiveState:
@@ -51,7 +54,7 @@ async def check(ctx: AppContext, plan: Plan, status: VehicleStatus) -> LiveState
                     )
                 )
         if nxt.charger:
-            fresh = await ctx.chargers.refresh(nxt.charger)
+            fresh = await _next_stop_charger(ctx, plan.id, nxt.charger)
             av = availability(fresh, None, ctx.settings.availability_stale_after_min)
             if av.status in ("busy", "out_of_service"):
                 text = "alle Stecker belegt" if av.status == "busy" else "außer Betrieb"
@@ -66,3 +69,15 @@ async def check(ctx: AppContext, plan: Plan, status: VehicleStatus) -> LiveState
 async def on_snapshot(ctx: AppContext, status: VehicleStatus) -> None:
     for plan in ctx.db.active_plans():
         await check(ctx, plan, status)
+
+
+async def _next_stop_charger(ctx: AppContext, plan_id: str, charger: Charger) -> Charger:
+    """Fresh station data at most every 10 minutes per plan and station."""
+    cache: dict[str, tuple[float, Charger]] = ctx.extras.setdefault("live_chargers", {})  # type: ignore[assignment]
+    key = f"{plan_id}:{charger.id}"
+    hit = cache.get(key)
+    if hit and time.monotonic() - hit[0] < AVAILABILITY_REFRESH_S:
+        return hit[1]
+    fresh = await ctx.chargers.refresh(charger)
+    cache[key] = (time.monotonic(), fresh)
+    return fresh
