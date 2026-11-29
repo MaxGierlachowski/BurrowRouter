@@ -1,0 +1,47 @@
+# Fahrzeugprofil Polestar 4. Alle Werte mit "ANNAHME" bitte gegen eure Variante verifizieren.
+# Quellen und Begründung: docs/FINDINGS.md, Abschnitt 7.
+
+variant: "Polestar 4 Long range Dual motor"   # ANNAHME, bitte verifizieren
+model_year: 2025                              # ANNAHME, bitte verifizieren
+gross_capacity_kwh: 100.0                     # ANNAHME, bitte verifizieren
+usable_capacity_kwh: 94.0                     # ANNAHME, bitte verifizieren
+max_dc_kw: 200                                # ANNAHME, bitte verifizieren
+max_ac_kw: 11                                 # ANNAHME, bitte verifizieren (22 kW optional je nach Markt)
+connectors: [CCS2, TYPE2]
+
+# DC-Ladekurve: SoC in % -> maximale Ladeleistung in kW (linear interpoliert).
+# ANNAHME, bitte verifizieren (EVKX-Modellkurve; Top Gear Dauertest sah real nur ca. 125 kW Spitze).
+charge_curve:
+  - [0, 150]
+  - [10, 172]
+  - [20, 205]
+  - [30, 193]
+  - [37, 172]
+  - [40, 125]
+  - [50, 132]
+  - [60, 133]
+  - [70, 117]
+  - [80, 115]
+  - [85, 80]
+  - [90, 46]
+  - [100, 25]
+
+# Verbrauch bei konstanter Geschwindigkeit in kWh/100 km, mildes Wetter, ohne Hilfsverbraucher.
+# Dual motor laut EVKX/ev-database Schätzungen (120 km/h ca. 23, 130 km/h extrapoliert).
+# ANNAHME, bitte verifizieren.
+consumption_kwh_per_100km:
+  50: 14.0
+  80: 16.5
+  100: 19.5
+  120: 23.0
+  130: 25.5
+
+auxiliary_kw: 0.8            # Klima, Elektronik. ANNAHME, bitte verifizieren
+charging_overhead_min: 2     # Anstecken, Authentifizieren, Hochfahren der Leistung
+
+# Aufschlag auf den Verbrauch bei Kälte (erste passende Zeile von oben gewinnt).
+# ANNAHME, bitte verifizieren.
+temperature_surcharge:
+  - {below_c: -10, percent: 30}
+  - {below_c: 0, percent: 20}
+  - {below_c: 10, percent: 8}

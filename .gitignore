@@ -1,0 +1,15 @@
+.env
+*.sqlite
+*.sqlite-*
+backend/data/
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+mobile/.expo/
+mobile/dist/
+*.log
+.DS_Store
+polestar_tokens.json

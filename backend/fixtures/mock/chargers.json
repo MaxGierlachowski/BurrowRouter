@@ -1,0 +1,617 @@
+[
+ {
+  "id": "voesendorf",
+  "name": "SMATRICS Vösendorf",
+  "operator": "SMATRICS",
+  "lat": 48.121,
+  "lon": 16.331,
+  "address": "Voesendorf",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   },
+   {
+    "type": "TYPE2",
+    "max_kw": 22,
+    "count": 2
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "wr-neustadt",
+  "name": "IONITY Wiener Neustadt",
+  "operator": "IONITY",
+  "lat": 47.819,
+  "lon": 16.241,
+  "address": "Wiener Neustadt",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 350,
+    "count": 6
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "seebenstein",
+  "name": "ENIO Raststation Seebenstein",
+  "operator": "ENIO",
+  "lat": 47.696,
+  "lon": 16.138,
+  "address": "Seebenstein",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   }
+  ],
+  "free": 1,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "hartberg",
+  "name": "Kelag Hartberg",
+  "operator": "Kelag",
+  "lat": 47.284,
+  "lon": 15.982,
+  "address": "Hartberg",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 100,
+    "count": 2
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "gleisdorf",
+  "name": "IONITY Gleisdorf",
+  "operator": "IONITY",
+  "lat": 47.098,
+  "lon": 15.717,
+  "address": "Gleisdorf",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 350,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "gleisdorf-chademo",
+  "name": "Altstation Gleisdorf CHAdeMO",
+  "operator": "Gemeinde",
+  "lat": 47.105,
+  "lon": 15.717,
+  "address": "Gleisdorf",
+  "connectors": [
+   {
+    "type": "CHADEMO",
+    "max_kw": 50,
+    "count": 1
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "graz-west",
+  "name": "Energie Steiermark Graz West",
+  "operator": "Energie Steiermark",
+  "lat": 46.968,
+  "lon": 15.412,
+  "address": "Graz West",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 6
+   },
+   {
+    "type": "TYPE2",
+    "max_kw": 22,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "graz-hotel",
+  "name": "Hotel Graz Zentrum (nur Gäste)",
+  "operator": "Hotel",
+  "lat": 47.0737,
+  "lon": 15.4415,
+  "address": "Graz",
+  "connectors": [
+   {
+    "type": "TYPE2",
+    "max_kw": 11,
+    "count": 2
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": false,
+  "access_note": "Nur für Hotelgäste"
+ },
+ {
+  "id": "graz-unknown",
+  "name": "Ladepunkt Graz Messe",
+  "operator": "unbekannt",
+  "lat": 47.0607,
+  "lon": 15.4415,
+  "address": "Graz",
+  "connectors": [
+   {
+    "type": "OTHER",
+    "max_kw": 50,
+    "count": 1
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "lebring",
+  "name": "SMATRICS Lebring",
+  "operator": "SMATRICS",
+  "lat": 46.849,
+  "lon": 15.535,
+  "address": "Lebring",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "spielfeld",
+  "name": "Petrol Spielfeld",
+  "operator": "Petrol",
+  "lat": 46.712,
+  "lon": 15.642,
+  "address": "Spielfeld",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 50,
+    "count": 2
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "maribor",
+  "name": "Petrol Maribor Tezno",
+  "operator": "Petrol",
+  "lat": 46.542,
+  "lon": 15.682,
+  "address": "Maribor",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "gruskovje",
+  "name": "MOL Plugee Gruškovje",
+  "operator": "MOL Plugee",
+  "lat": 46.273,
+  "lon": 15.883,
+  "address": "Gruskovje",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 160,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "krapina",
+  "name": "ELEN Krapina",
+  "operator": "HEP ELEN",
+  "lat": 46.161,
+  "lon": 15.876,
+  "address": "Krapina",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 50,
+    "count": 2
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "zagreb",
+  "name": "IONITY Zagreb Jankomir",
+  "operator": "IONITY",
+  "lat": 45.803,
+  "lon": 15.862,
+  "address": "Zagreb Jankomir",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 350,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "st-poelten",
+  "name": "SMATRICS St. Pölten",
+  "operator": "SMATRICS",
+  "lat": 48.191,
+  "lon": 15.622,
+  "address": "St Poelten",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "melk",
+  "name": "IONITY Melk",
+  "operator": "IONITY",
+  "lat": 48.223,
+  "lon": 15.344,
+  "address": "Melk",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 350,
+    "count": 6
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "amstetten",
+  "name": "ENIO Amstetten",
+  "operator": "ENIO",
+  "lat": 48.108,
+  "lon": 14.866,
+  "address": "Amstetten",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "ansfelden",
+  "name": "IONITY Ansfelden",
+  "operator": "IONITY",
+  "lat": 48.208,
+  "lon": 14.292,
+  "address": "Ansfelden",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 350,
+    "count": 6
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "sattledt",
+  "name": "SMATRICS Sattledt",
+  "operator": "SMATRICS",
+  "lat": 48.082,
+  "lon": 14.058,
+  "address": "Sattledt",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   }
+  ],
+  "free": 0,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "regau",
+  "name": "Kelag Regau",
+  "operator": "Kelag",
+  "lat": 47.993,
+  "lon": 13.692,
+  "address": "Regau",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 100,
+    "count": 2
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "mondsee",
+  "name": "IONITY Mondsee",
+  "operator": "IONITY",
+  "lat": 47.856,
+  "lon": 13.362,
+  "address": "Mondsee",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 350,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "salzburg",
+  "name": "Salzburg AG Salzburg Nord",
+  "operator": "Salzburg AG",
+  "lat": 47.833,
+  "lon": 13.04,
+  "address": "Salzburg Nord",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "bernau",
+  "name": "IONITY Bernau am Chiemsee",
+  "operator": "IONITY",
+  "lat": 47.813,
+  "lon": 12.372,
+  "address": "Bernau",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 350,
+    "count": 8
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "rosenheim",
+  "name": "EnBW Rosenheim",
+  "operator": "EnBW",
+  "lat": 47.858,
+  "lon": 12.122,
+  "address": "Rosenheim",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 300,
+    "count": 6
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "holzkirchen",
+  "name": "Allego Holzkirchen",
+  "operator": "Allego",
+  "lat": 47.899,
+  "lon": 11.732,
+  "address": "Holzkirchen",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "muenchen",
+  "name": "SWM München Zentrum",
+  "operator": "SWM",
+  "lat": 48.1381,
+  "lon": 11.584,
+  "address": "Muenchen",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   },
+   {
+    "type": "TYPE2",
+    "max_kw": 22,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "nickelsdorf",
+  "name": "SMATRICS Nickelsdorf",
+  "operator": "SMATRICS",
+  "lat": 47.943,
+  "lon": 17.072,
+  "address": "Nickelsdorf",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "gyor",
+  "name": "MOL Plugee Győr",
+  "operator": "MOL Plugee",
+  "lat": 47.663,
+  "lon": 17.652,
+  "address": "Gyor",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 150,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ },
+ {
+  "id": "tatabanya",
+  "name": "IONITY Tatabánya",
+  "operator": "IONITY",
+  "lat": 47.573,
+  "lon": 18.402,
+  "address": "Tatabanya",
+  "connectors": [
+   {
+    "type": "CCS2",
+    "max_kw": 350,
+    "count": 4
+   }
+  ],
+  "free": null,
+  "out_of_service": 0,
+  "age_min": 3,
+  "is_24_7": true,
+  "access_note": null
+ }
+]

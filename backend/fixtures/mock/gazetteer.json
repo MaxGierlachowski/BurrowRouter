@@ -1,0 +1,154 @@
+[
+ {
+  "name": "Wien Floridsdorf",
+  "lat": 48.2566,
+  "lon": 16.399,
+  "aliases": [
+   "floridsdorf",
+   "wien floridsdorf",
+   "1210 wien"
+  ]
+ },
+ {
+  "name": "Wien",
+  "lat": 48.2082,
+  "lon": 16.3738,
+  "aliases": [
+   "wien",
+   "vienna",
+   "wien zentrum"
+  ]
+ },
+ {
+  "name": "Wiener Neustadt",
+  "lat": 47.816,
+  "lon": 16.239,
+  "aliases": [
+   "wiener neustadt"
+  ]
+ },
+ {
+  "name": "Graz",
+  "lat": 47.0707,
+  "lon": 15.4395,
+  "aliases": [
+   "graz"
+  ]
+ },
+ {
+  "name": "Maribor",
+  "lat": 46.539,
+  "lon": 15.68,
+  "aliases": [
+   "maribor",
+   "marburg"
+  ]
+ },
+ {
+  "name": "Zagreb",
+  "lat": 45.815,
+  "lon": 15.9819,
+  "aliases": [
+   "zagreb",
+   "agram"
+  ]
+ },
+ {
+  "name": "St. Pölten",
+  "lat": 48.188,
+  "lon": 15.62,
+  "aliases": [
+   "st. pölten",
+   "st pölten",
+   "sankt pölten",
+   "st. poelten"
+  ]
+ },
+ {
+  "name": "Linz",
+  "lat": 48.3069,
+  "lon": 14.2858,
+  "aliases": [
+   "linz"
+  ]
+ },
+ {
+  "name": "Salzburg",
+  "lat": 47.8095,
+  "lon": 13.055,
+  "aliases": [
+   "salzburg"
+  ]
+ },
+ {
+  "name": "Rosenheim",
+  "lat": 47.855,
+  "lon": 12.12,
+  "aliases": [
+   "rosenheim"
+  ]
+ },
+ {
+  "name": "München",
+  "lat": 48.1351,
+  "lon": 11.582,
+  "aliases": [
+   "münchen",
+   "muenchen",
+   "munich"
+  ]
+ },
+ {
+  "name": "Budapest",
+  "lat": 47.4979,
+  "lon": 19.0402,
+  "aliases": [
+   "budapest"
+  ]
+ },
+ {
+  "name": "Győr",
+  "lat": 47.66,
+  "lon": 17.65,
+  "aliases": [
+   "győr",
+   "gyor",
+   "raab"
+  ]
+ },
+ {
+  "name": "Amstetten",
+  "lat": 48.105,
+  "lon": 14.864,
+  "aliases": [
+   "amstetten"
+  ]
+ },
+ {
+  "name": "St.-Pöltner-Straße, 3100 Melk",
+  "lat": 48.2262,
+  "lon": 15.3311,
+  "aliases": [
+   "st. pölten",
+   "st pölten"
+  ]
+ },
+ {
+  "name": "Lissabon, Portugal",
+  "lat": 38.7223,
+  "lon": -9.1393,
+  "aliases": [
+   "lissabon",
+   "lisbon",
+   "lisboa"
+  ]
+ },
+ {
+  "name": "Stephansplatz, 1010 Wien",
+  "lat": 48.2085,
+  "lon": 16.3721,
+  "aliases": [
+   "stephansplatz"
+  ]
+ }
+]
