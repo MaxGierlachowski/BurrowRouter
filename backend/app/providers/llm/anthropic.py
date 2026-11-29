@@ -60,18 +60,26 @@ class AnthropicLlm:
                 raise LlmError("keine Verbindung zur Anthropic API")
 
         text = "".join(b.text for b in final.content if b.type == "text")
-        calls = [ToolCall(id=b.id, name=b.name, input=b.input if isinstance(b.input, dict) else {})
-                 for b in final.content if b.type == "tool_use"]
+        calls = [
+            ToolCall(id=b.id, name=b.name, input=b.input if isinstance(b.input, dict) else {})
+            for b in final.content
+            if b.type == "tool_use"
+        ]
         if final.stop_reason == "refusal":
             text, calls = text or "Dazu kann ich leider nichts sagen.", []
         if final.stop_reason == "max_tokens" and calls:
             calls = []  # truncated tool input: never run it
         return LlmTurn(
-            content=list(final.content), tool_calls=calls, text=text, stop_reason=final.stop_reason or "",
-            input_tokens=final.usage.input_tokens, output_tokens=final.usage.output_tokens,
+            content=list(final.content),
+            tool_calls=calls,
+            text=text,
+            stop_reason=final.stop_reason or "",
+            input_tokens=final.usage.input_tokens,
+            output_tokens=final.usage.output_tokens,
         )
 
     async def _stream(self, params: dict[str, Any], on_text: Callable[[str], Awaitable[None]]) -> Any:
+        stream: Any
         if self.use_fallback:
             stream = self.client.beta.messages.stream(**params, betas=[FALLBACK_BETA], fallbacks="default")
         else:

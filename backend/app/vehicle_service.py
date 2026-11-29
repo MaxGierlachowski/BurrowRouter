@@ -78,8 +78,9 @@ class VehicleService:
             if status.measured_at and self.last.measured_at and status.measured_at <= self.last.measured_at:
                 return
         if status.location is None and self.last and self.last.location:
-            status = status.model_copy(update={
-                "location": self.last.location, "location_measured_at": self.last.location_measured_at})
+            status = status.model_copy(
+                update={"location": self.last.location, "location_measured_at": self.last.location_measured_at}
+            )
         self.db.add_snapshot(status)
         self.last = status
         for listener in self.listeners:
@@ -109,7 +110,10 @@ class VehicleService:
         now = utcnow()
         if self.last is None:
             return VehicleStatus(
-                soc_percent=None, source="manual", stale=True, last_error=self.last_error,
+                soc_percent=None,
+                source="manual",
+                stale=True,
+                last_error=self.last_error,
                 warnings=["Noch kein Fahrzeugstatus vorhanden. Bitte Akkustand manuell eingeben."],
             )
         status = self.last.model_copy()

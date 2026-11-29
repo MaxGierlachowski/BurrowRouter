@@ -27,8 +27,13 @@ async def run_turn(ctx: AppContext, plan_id: str | None, text: str, emit: Emit) 
         await emit("error", {"message": "Plan nicht gefunden."})
         return
     if ctx.llm is None:
-        await emit("error", {"message": "Der Assistent ist nicht konfiguriert (ANTHROPIC_API_KEY fehlt). "
-                                        "Die restliche App funktioniert normal."})
+        await emit(
+            "error",
+            {
+                "message": "Der Assistent ist nicht konfiguriert (ANTHROPIC_API_KEY fehlt). "
+                "Die restliche App funktioniert normal."
+            },
+        )
         return
     root = base.root_id if base else "global"
     summary = plan_summary(base) if base else None
@@ -58,14 +63,22 @@ async def run_turn(ctx: AppContext, plan_id: str | None, text: str, emit: Emit) 
                 for call in turn.tool_calls:
                     calls += 1
                     if calls > s.assistant_max_tool_calls:
-                        result, is_error = {"error": "Limit an Tool-Aufrufen erreicht. Antworte jetzt mit dem, "
-                                                     "was du hast."}, True
+                        result, is_error = (
+                            {"error": "Limit an Tool-Aufrufen erreicht. Antworte jetzt mit dem, was du hast."},
+                            True,
+                        )
                     else:
                         await emit("tool", {"name": call.name, "status": "start"})
                         result, is_error = await runner.run(call.name, call.input)
                         await emit("tool", {"name": call.name, "status": "error" if is_error else "done"})
-                    results.append({"type": "tool_result", "tool_use_id": call.id, "is_error": is_error,
-                                    "content": json.dumps(result, ensure_ascii=False, default=str)})
+                    results.append(
+                        {
+                            "type": "tool_result",
+                            "tool_use_id": call.id,
+                            "is_error": is_error,
+                            "content": json.dumps(result, ensure_ascii=False, default=str),
+                        }
+                    )
                 messages.append({"role": "user", "content": results})
     except TimeoutError:
         await emit("error", {"message": "Der Assistent hat zu lange gebraucht. Bitte nochmal versuchen."})
@@ -82,13 +95,27 @@ async def run_turn(ctx: AppContext, plan_id: str | None, text: str, emit: Emit) 
     proposal = runner.proposal
     diff = diff_plans(base, proposal).model_dump(mode="json") if (base and proposal) else None
     ctx.db.add_message(root, "user", text, plan_id=plan_id)
-    ctx.db.add_message(root, "assistant", answer, plan_id=plan_id,
-                       proposed_plan_id=proposal.id if proposal else None, usage=(usage[0], usage[1]))
+    ctx.db.add_message(
+        root,
+        "assistant",
+        answer,
+        plan_id=plan_id,
+        proposed_plan_id=proposal.id if proposal else None,
+        usage=(usage[0], usage[1]),
+    )
     log.info("assistant turn: %d tool calls, %d input tokens, %d output tokens", calls, usage[0], usage[1])
     if proposal:
         await emit("proposal", {"proposed_plan_id": proposal.id, "diff": diff})
-    await emit("done", {"text": answer, "input_tokens": usage[0], "output_tokens": usage[1],
-                        "tool_calls": calls, "unsupported_numbers": missing})
+    await emit(
+        "done",
+        {
+            "text": answer,
+            "input_tokens": usage[0],
+            "output_tokens": usage[1],
+            "tool_calls": calls,
+            "unsupported_numbers": missing,
+        },
+    )
 
 
 def _alternating(history: list[dict[str, Any]]) -> list[dict[str, Any]]:

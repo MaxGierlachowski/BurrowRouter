@@ -109,4 +109,6 @@ async def _rank(ctx: AppContext, plan: Plan, candidates: list[Candidate]) -> Non
         cand.plan = await build_plan(ctx, req, base=plan, status="proposed")
     candidates.sort(key=lambda c: (c.plan is None or not c.plan.feasible, c.plan.total_minutes if c.plan else 1e9))
     for cand in candidates:
-        cand.place.distance_m = round(haversine_km((cand.place.lat, cand.place.lon), (cand.charger.lat, cand.charger.lon)) * 1000)
+        cand.place.distance_m = round(
+            haversine_km((cand.place.lat, cand.place.lon), (cand.charger.lat, cand.charger.lon)) * 1000
+        )

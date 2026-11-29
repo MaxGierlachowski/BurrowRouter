@@ -2,7 +2,7 @@
 
 import re
 
-UNIT_NUMBER = re.compile(r"([+-]?\d+(?:[.,]\d+)?)\s*(%|km|min|kWh|kW)\b")
+UNIT_NUMBER = re.compile(r"([+-]?\d+(?:[.,]\d+)?)\s*(%|km\b|min\b|kWh\b|kW\b)")
 ANY_NUMBER = re.compile(r"[+-]?\d+(?:\.\d+)?")
 
 

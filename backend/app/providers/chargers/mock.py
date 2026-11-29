@@ -29,8 +29,15 @@ def to_charger(raw: dict[str, Any]) -> Charger:
         )
     return Charger(
         id=f"mock:{raw['id']}",
-        sources=[SourceRef(provider="mock", id=raw["id"], availability_updated_at=updated,
-                           available_count=free_total, total_count=total)],
+        sources=[
+            SourceRef(
+                provider="mock",
+                id=raw["id"],
+                availability_updated_at=updated,
+                available_count=free_total,
+                total_count=total,
+            )
+        ],
         name=raw["name"],
         operator=raw["operator"],
         lat=raw["lat"],

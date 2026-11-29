@@ -1,0 +1,10 @@
+[
+ {"ID": 123456, "UUID": "mock-uuid", "AddressInfo": {"Title": "SMATRICS Sattledt", "AddressLine1": "A1 Raststation", "Town": "Sattledt",
+   "Latitude": 48.0820, "Longitude": 14.0580},
+  "OperatorInfo": {"Title": "SMATRICS"}, "UsageType": {"Title": "Public", "IsMembershipRequired": false},
+  "Connections": [
+   {"ConnectionTypeID": 33, "PowerKW": 150, "Quantity": 4, "StatusType": {"IsOperational": true}},
+   {"ConnectionTypeID": 2, "PowerKW": 50, "Quantity": 1, "StatusType": {"IsOperational": true}},
+   {"ConnectionTypeID": 25, "PowerKW": 22, "Quantity": 2, "StatusType": {"IsOperational": false}}]},
+ {"ID": 999, "AddressInfo": {"Title": "Kaputt"}, "Connections": []}
+]

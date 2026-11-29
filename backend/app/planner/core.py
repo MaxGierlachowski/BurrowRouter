@@ -86,13 +86,23 @@ async def build_plan(
         plan = await _plan(ctx, request, depth=0)
     except PlanningFailed as exc:
         plan = Plan(
-            id=plan_id, root_id=root, created_at=now, request=request, feasible=False, error=exc.error,
+            id=plan_id,
+            root_id=root,
+            created_at=now,
+            request=request,
+            feasible=False,
+            error=exc.error,
             depart_at=request.depart_at or now,
         )
     plan = plan.model_copy(
         update={
-            "id": plan_id, "root_id": root, "parent_id": base.id if base else None, "version": version,
-            "status": status, "created_at": now, "active": bool(base and base.active and status == "current"),
+            "id": plan_id,
+            "root_id": root,
+            "parent_id": base.id if base else None,
+            "version": version,
+            "status": status,
+            "created_at": now,
+            "active": bool(base and base.active and status == "current"),
         }
     )
     if save:
@@ -124,9 +134,11 @@ async def _plan(ctx: AppContext, req: PlanRequest, depth: int) -> Plan:
     start_soc = req.start_soc_percent
     if start_soc is None:
         if status is None or status.soc_percent is None:
-            raise PlanningFailed(PlanError(
-                code="soc_missing", message="Kein Akkustand verfügbar.",
-                suggestions=["Akkustand manuell eingeben"]))
+            raise PlanningFailed(
+                PlanError(
+                    code="soc_missing", message="Kein Akkustand verfügbar.", suggestions=["Akkustand manuell eingeben"]
+                )
+            )
         start_soc = status.soc_percent
         age = f", gemessen vor {format_age(status.age_minutes)}" if status.age_minutes is not None else ""
         assumptions.append(f"Start-Akkustand {start_soc:.0f} % aus Fahrzeugdaten ({status.source}{age}).")
@@ -159,14 +171,23 @@ async def _plan(ctx: AppContext, req: PlanRequest, depth: int) -> Plan:
     excluded_points = [(e.lat, e.lon) for e in req.excluded_chargers]
     excluded_ids = [e.charger_id for e in req.excluded_chargers]
     base_leg = LegRequest(
-        origin=(origin.lat, origin.lon), destination=(destination.lat, destination.lon),
-        start_kwh=profile.soc_to_kwh(start_soc), min_kwh_at_destination=profile.soc_to_kwh(prefs.min_soc_at_destination_percent),
+        origin=(origin.lat, origin.lon),
+        destination=(destination.lat, destination.lon),
+        start_kwh=profile.soc_to_kwh(start_soc),
+        min_kwh_at_destination=profile.soc_to_kwh(prefs.min_soc_at_destination_percent),
         min_kwh_at_stop=profile.soc_to_kwh(prefs.min_soc_at_stop_percent),
-        max_charge_kwh=profile.soc_to_kwh(prefs.max_charge_to_percent), depart_at=depart_at,
-        min_charger_kw=prefs.min_charger_power_kw, temp_c=temp, speed_factor=prefs.speed_factor,
-        avoid_tolls=prefs.avoid_tolls, avoid_ferries=prefs.avoid_ferries, avoid_motorways=prefs.avoid_motorways,
-        avoided_operators=prefs.avoided_operators, preferred_operators=prefs.preferred_operators,
-        excluded_points=excluded_points, excluded_ids=excluded_ids,
+        max_charge_kwh=profile.soc_to_kwh(prefs.max_charge_to_percent),
+        depart_at=depart_at,
+        min_charger_kw=prefs.min_charger_power_kw,
+        temp_c=temp,
+        speed_factor=prefs.speed_factor,
+        avoid_tolls=prefs.avoid_tolls,
+        avoid_ferries=prefs.avoid_ferries,
+        avoid_motorways=prefs.avoid_motorways,
+        avoided_operators=prefs.avoided_operators,
+        preferred_operators=prefs.preferred_operators,
+        excluded_points=excluded_points,
+        excluded_ids=excluded_ids,
     )
 
     anchors = await _anchors(ctx, req, origin, vias, destination, base_leg)
@@ -187,9 +208,13 @@ async def _origin(ctx: AppContext, req: PlanRequest, status: VehicleStatus | Non
         return NamedPoint(name="Autostandort", lat=status.location.lat, lon=status.location.lon)
     if req.phone_location:
         return NamedPoint(name="Handystandort", lat=req.phone_location.lat, lon=req.phone_location.lon)
-    raise PlanningFailed(PlanError(
-        code="origin_missing", message="Kein Startpunkt: Autostandort unbekannt.",
-        suggestions=["Startadresse eingeben", "Handystandort verwenden"]))
+    raise PlanningFailed(
+        PlanError(
+            code="origin_missing",
+            message="Kein Startpunkt: Autostandort unbekannt.",
+            suggestions=["Startadresse eingeben", "Handystandort verwenden"],
+        )
+    )
 
 
 async def _resolve(ctx: AppContext, wp: object, label: str) -> NamedPoint:
@@ -201,11 +226,17 @@ async def _resolve(ctx: AppContext, wp: object, label: str) -> NamedPoint:
     except GeocodeFailed as exc:
         raise PlanningFailed(PlanError(code=exc.code, message=f"{label}: {exc.message}", candidates=exc.candidates))
     except ProviderError as exc:
-        raise PlanningFailed(PlanError(code="geocoding_failed", message=f"{label}: Geocoding fehlgeschlagen ({exc.message})."))
+        raise PlanningFailed(
+            PlanError(code="geocoding_failed", message=f"{label}: Geocoding fehlgeschlagen ({exc.message}).")
+        )
 
 
 async def _anchors(
-    ctx: AppContext, req: PlanRequest, origin: NamedPoint, vias: list[NamedPoint], destination: NamedPoint,
+    ctx: AppContext,
+    req: PlanRequest,
+    origin: NamedPoint,
+    vias: list[NamedPoint],
+    destination: NamedPoint,
     base_leg: LegRequest,
 ) -> list[Anchor]:
     """Intermediate points in driving order: via points and pinned chargers, then the destination."""
@@ -249,14 +280,26 @@ async def _route_legs(
         min_kwh = base_leg.min_kwh_at_destination if anchor.kind == "destination" else base_leg.min_kwh_at_stop
         leg = await _call(ctx, ctx.routing.plan_leg, _with(base_leg, pos, target, kwh, min_kwh), anchor)
         for stop in leg.stops:
-            drafts.append(Draft(
-                kind="charge", name=stop.name, lat=stop.lat, lon=stop.lon, km=km_done + stop.km_from_leg_start,
-                drive_minutes=minutes_done + stop.drive_minutes_from_leg_start, arrival_kwh=stop.arrival_kwh,
-                departure_kwh=stop.departure_kwh, charge_minutes=stop.charge_minutes, power_kw=stop.power_kw,
-                operator=stop.operator, provider_id=stop.provider_id, inserted=anchor.kind == "charge",
-                warnings=["Zusätzlicher Ladestopp nötig, um den fixierten Stopp zu erreichen."]
-                if anchor.kind == "charge" else [],
-            ))
+            drafts.append(
+                Draft(
+                    kind="charge",
+                    name=stop.name,
+                    lat=stop.lat,
+                    lon=stop.lon,
+                    km=km_done + stop.km_from_leg_start,
+                    drive_minutes=minutes_done + stop.drive_minutes_from_leg_start,
+                    arrival_kwh=stop.arrival_kwh,
+                    departure_kwh=stop.departure_kwh,
+                    charge_minutes=stop.charge_minutes,
+                    power_kw=stop.power_kw,
+                    operator=stop.operator,
+                    provider_id=stop.provider_id,
+                    inserted=anchor.kind == "charge",
+                    warnings=["Zusätzlicher Ladestopp nötig, um den fixierten Stopp zu erreichen."]
+                    if anchor.kind == "charge"
+                    else [],
+                )
+            )
         route += leg.points if not route else leg.points[1:]
         km_done += leg.distance_km
         minutes_done += leg.drive_minutes
@@ -274,19 +317,35 @@ async def _route_legs(
                 warnings.append("Ankunft unter der Mindestreserve.")
             if depart >= base_leg.max_charge_kwh - 0.1 and anchor.pin.charge_to_percent is None:
                 warnings.append(f"Laden bis zum Maximum von {prefs.max_charge_to_percent:.0f} %.")
-            drafts.append(Draft(
-                kind="charge", name=anchor.pin.name, lat=anchor.pin.lat, lon=anchor.pin.lon, km=km_done,
-                drive_minutes=minutes_done, arrival_kwh=kwh, departure_kwh=depart,
-                charge_minutes=profile.charge_minutes(profile.kwh_to_soc(kwh), profile.kwh_to_soc(depart), power),
-                power_kw=power, operator=charger.operator if charger else None, provider_id=anchor.pin.charger_id,
-                pin=anchor.pin, warnings=warnings,
-            ))
+            drafts.append(
+                Draft(
+                    kind="charge",
+                    name=anchor.pin.name,
+                    lat=anchor.pin.lat,
+                    lon=anchor.pin.lon,
+                    km=km_done,
+                    drive_minutes=minutes_done,
+                    arrival_kwh=kwh,
+                    departure_kwh=depart,
+                    charge_minutes=profile.charge_minutes(profile.kwh_to_soc(kwh), profile.kwh_to_soc(depart), power),
+                    power_kw=power,
+                    operator=charger.operator if charger else None,
+                    provider_id=anchor.pin.charger_id,
+                    pin=anchor.pin,
+                    warnings=warnings,
+                )
+            )
             kwh = depart
     return Routed(drafts, route, km_done, minutes_done, kwh)
 
 
 async def _pinned_departure(
-    ctx: AppContext, req: PlanRequest, pin: PinnedStop, arrival_kwh: float, here: Point, nxt: Anchor,
+    ctx: AppContext,
+    req: PlanRequest,
+    pin: PinnedStop,
+    arrival_kwh: float,
+    here: Point,
+    nxt: Anchor,
     base_leg: LegRequest,
 ) -> float:
     """Charge as little as needed for the next leg plus reserve, capped at max_charge_to_percent."""
@@ -320,14 +379,15 @@ async def _routing_error(ctx: AppContext, exc: RoutingError, leg: LegRequest, an
     profile = ctx.profile
     target = f" zum fixierten Stopp {anchor.point.name}" if anchor and anchor.kind == "charge" else ""
     if exc.code == "soc_too_low":
-        usable = max(0.0, leg.start_kwh - leg.min_kwh_at_stop)
+        # emergency radius: down to 2 % instead of the normal reserve
+        usable = max(0.0, leg.start_kwh - profile.soc_to_kwh(2))
         radius_km = usable / profile.consumption_at(100, leg.temp_c) * 100
-        nearby = await ctx.chargers.near(leg.origin[0], leg.origin[1], max(radius_km, 1) * 1000, min_kw=11)
+        nearby = await ctx.chargers.near(leg.origin[0], leg.origin[1], max(radius_km, 5) * 1000, min_kw=11)
         nearby = [c for c in nearby if c.compatible][:5]
         return PlanError(
             code="soc_too_low",
-            message=f"Akkustand reicht nicht bis zum ersten Schnelllader{target}. "
-                    f"Reichweite bis zur Reserve ca. {radius_km:.0f} km.",
+            message=f"Akkustand reicht nicht bis zum ersten Schnelllader{target} mit der gewünschten Reserve. "
+            f"Bis 2 % Restakku sind es ca. {radius_km:.0f} km.",
             suggestions=["Einen der nahen Lader anfahren", "Mindestreserve am Stopp senken"],
             nearby_chargers=nearby,
         )
@@ -348,8 +408,15 @@ async def _routing_error(ctx: AppContext, exc: RoutingError, leg: LegRequest, an
 
 
 async def _assemble(
-    ctx: AppContext, req: PlanRequest, origin: NamedPoint, destination: NamedPoint, start_soc: float,
-    depart_at: datetime, routed: Routed, assumptions: list[str], warnings: list[str],
+    ctx: AppContext,
+    req: PlanRequest,
+    origin: NamedPoint,
+    destination: NamedPoint,
+    start_soc: float,
+    depart_at: datetime,
+    routed: Routed,
+    assumptions: list[str],
+    warnings: list[str],
 ) -> Plan:
     profile, prefs, s = ctx.profile, req.preferences, ctx.settings
     soc = profile.kwh_to_soc
@@ -359,12 +426,22 @@ async def _assemble(
         arrival_at = depart_at + timedelta(minutes=d.drive_minutes + charge_total)
         charge_total += d.charge_minutes
         stop = Stop(
-            index=idx, kind="via" if d.kind == "via" else "charge", name=d.name, lat=d.lat, lon=d.lon,
-            power_kw=round(d.power_kw) if d.power_kw else None, connector_type="CCS2" if d.kind == "charge" else None,
-            arrival_soc_percent=round(soc(d.arrival_kwh), 1), departure_soc_percent=round(soc(d.departure_kwh), 1),
-            charge_minutes=round(d.charge_minutes), arrival_at=arrival_at,
-            departure_at=arrival_at + timedelta(minutes=d.charge_minutes), distance_from_start_km=round(d.km, 1),
-            pinned=d.pin is not None and not d.pin.soft, inserted_by_planner=d.inserted, warnings=list(d.warnings),
+            index=idx,
+            kind="via" if d.kind == "via" else "charge",
+            name=d.name,
+            lat=d.lat,
+            lon=d.lon,
+            power_kw=round(d.power_kw) if d.power_kw else None,
+            connector_type="CCS2" if d.kind == "charge" else None,
+            arrival_soc_percent=round(soc(d.arrival_kwh), 1),
+            departure_soc_percent=round(soc(d.departure_kwh), 1),
+            charge_minutes=round(d.charge_minutes),
+            arrival_at=arrival_at,
+            departure_at=arrival_at + timedelta(minutes=d.charge_minutes),
+            distance_from_start_km=round(d.km, 1),
+            pinned=d.pin is not None and not d.pin.soft,
+            inserted_by_planner=d.inserted,
+            warnings=list(d.warnings),
             replaced_reason="Ersatz für eine belegte oder ausgeschlossene Station" if d.pin and d.pin.soft else None,
         )
         if d.kind == "charge":
@@ -379,13 +456,25 @@ async def _assemble(
 
     arrival_soc = round(soc(routed.arrival_kwh), 1)
     plan = Plan(
-        id="", root_id="", created_at=utcnow(), request=req, feasible=True, origin=origin, destination=destination,
-        start_soc_percent=round(start_soc, 1), depart_at=depart_at,
+        id="",
+        root_id="",
+        created_at=utcnow(),
+        request=req,
+        feasible=True,
+        origin=origin,
+        destination=destination,
+        start_soc_percent=round(start_soc, 1),
+        depart_at=depart_at,
         arrive_at=depart_at + timedelta(minutes=routed.drive_minutes + charge_total),
-        total_distance_km=round(routed.distance_km, 1), drive_minutes=round(routed.drive_minutes),
-        charge_minutes=round(charge_total), total_minutes=round(routed.drive_minutes + charge_total),
-        arrival_soc_percent=arrival_soc, polyline=encode_polyline(simplify(routed.route, 0.15)), stops=stops,
-        assumptions=assumptions, warnings=warnings,
+        total_distance_km=round(routed.distance_km, 1),
+        drive_minutes=round(routed.drive_minutes),
+        charge_minutes=round(charge_total),
+        total_minutes=round(routed.drive_minutes + charge_total),
+        arrival_soc_percent=arrival_soc,
+        polyline=encode_polyline(simplify(routed.route, 0.15)),
+        stops=stops,
+        assumptions=assumptions,
+        warnings=warnings,
         sources=[ctx.routing.name, *[p.name for p in ctx.chargers.providers]],
     )
     plan.legs = _legs(plan, routed.route)
@@ -413,8 +502,12 @@ async def _enrich(ctx: AppContext, d: Draft) -> Charger:
             found = found.model_copy(update={"sources": [*found.sources, routing_ref]})
         return found
     return Charger(
-        id=d.provider_id or f"{ctx.routing.name}:{d.lat:.5f},{d.lon:.5f}", sources=[routing_ref], name=d.name,
-        operator=d.operator, lat=d.lat, lon=d.lon,
+        id=d.provider_id or f"{ctx.routing.name}:{d.lat:.5f},{d.lon:.5f}",
+        sources=[routing_ref],
+        name=d.name,
+        operator=d.operator,
+        lat=d.lat,
+        lon=d.lon,
         connectors=[Connector(type="CCS2", max_kw=d.power_kw or ASSUMED_PIN_KW, count=1)],
     )
 
@@ -422,22 +515,56 @@ async def _enrich(ctx: AppContext, d: Draft) -> Charger:
 def _legs(plan: Plan, route: list[Point]) -> list[Leg]:
     """Plan legs between consecutive points (start, stops, destination) with their own polyline."""
     cum = cumulative_km(route)
-    marks = [(plan.origin.name if plan.origin else "Start", 0.0, plan.start_soc_percent or 0.0,
-              plan.start_soc_percent or 0.0, plan.depart_at, plan.depart_at, 0.0)]
+    marks = [
+        (
+            plan.origin.name if plan.origin else "Start",
+            0.0,
+            plan.start_soc_percent or 0.0,
+            plan.start_soc_percent or 0.0,
+            plan.depart_at,
+            plan.depart_at,
+            0.0,
+        )
+    ]
     geom = 0.0
     for st in plan.stops:
         geom = max(geom, project((st.lat, st.lon), route, cum).km_along)
-        marks.append((st.name, st.distance_from_start_km, st.arrival_soc_percent, st.departure_soc_percent,
-                      st.arrival_at, st.departure_at, geom))
-    marks.append((plan.destination.name if plan.destination else "Ziel", plan.total_distance_km,
-                  plan.arrival_soc_percent or 0.0, 0.0, plan.arrive_at or plan.depart_at, plan.depart_at, cum[-1]))
-    legs = []
+        marks.append(
+            (
+                st.name,
+                st.distance_from_start_km,
+                st.arrival_soc_percent,
+                st.departure_soc_percent,
+                st.arrival_at,
+                st.departure_at,
+                geom,
+            )
+        )
+    marks.append(
+        (
+            plan.destination.name if plan.destination else "Ziel",
+            plan.total_distance_km,
+            plan.arrival_soc_percent or 0.0,
+            0.0,
+            plan.arrive_at or plan.depart_at,
+            plan.depart_at,
+            cum[-1],
+        )
+    )
+    legs: list[Leg] = []
     for a, b in zip(marks, marks[1:]):
-        legs.append(Leg(
-            index=len(legs), from_name=a[0], to_name=b[0], distance_km=round(b[1] - a[1], 1),
-            drive_minutes=round((b[4] - a[5]).total_seconds() / 60), start_soc_percent=a[3],
-            arrival_soc_percent=b[2], polyline=encode_polyline(simplify(slice_route(route, a[6], max(a[6], b[6])), 0.15)),
-        ))
+        legs.append(
+            Leg(
+                index=len(legs),
+                from_name=a[0],
+                to_name=b[0],
+                distance_km=round(b[1] - a[1], 1),
+                drive_minutes=round((b[4] - a[5]).total_seconds() / 60),
+                start_soc_percent=a[3],
+                arrival_soc_percent=b[2],
+                polyline=encode_polyline(simplify(slice_route(route, a[6], max(a[6], b[6])), 0.15)),
+            )
+        )
     return legs
 
 
@@ -476,7 +603,9 @@ def predicted_soc(plan: Plan, km: float) -> float | None:
 # ---------------------------------------------------------------- alternatives and replacement
 
 
-async def _alternatives(ctx: AppContext, req: PlanRequest, stop: Stop, route: list[Point], depart_at: datetime) -> list[Alternative]:
+async def _alternatives(
+    ctx: AppContext, req: PlanRequest, stop: Stop, route: list[Point], depart_at: datetime
+) -> list[Alternative]:
     """Up to 3 nearby chargers with an estimated time delta against the chosen stop."""
     profile, prefs = ctx.profile, req.preferences
     if stop.charger is None:
@@ -489,7 +618,10 @@ async def _alternatives(ctx: AppContext, req: PlanRequest, stop: Stop, route: li
     except Exception:
         log.exception("alternatives lookup failed")
         return []
-    cons = profile.consumption_at(110 * prefs.speed_factor, prefs.outside_temp_c or ctx.settings.default_outside_temp_c) / 100
+    cons = (
+        profile.consumption_at(110 * prefs.speed_factor, prefs.outside_temp_c or ctx.settings.default_outside_temp_c)
+        / 100
+    )
     arr = profile.soc_to_kwh(stop.arrival_soc_percent)
     dep = profile.soc_to_kwh(stop.departure_soc_percent)
     result = []
@@ -500,15 +632,23 @@ async def _alternatives(ctx: AppContext, req: PlanRequest, stop: Stop, route: li
         d_km = proj.km_along - here.km_along
         a_kwh = arr - cons * (d_km + proj.off_route_km - here.off_route_km)
         d_kwh = dep - cons * d_km
-        if profile.kwh_to_soc(a_kwh) < prefs.min_soc_at_stop_percent or d_kwh > profile.soc_to_kwh(prefs.max_charge_to_percent) + 0.5:
+        if (
+            profile.kwh_to_soc(a_kwh) < prefs.min_soc_at_stop_percent
+            or d_kwh > profile.soc_to_kwh(prefs.max_charge_to_percent) + 0.5
+        ):
             continue
         kw = min(ch.dc_kw(), profile.max_dc_kw)
         minutes = profile.charge_minutes(profile.kwh_to_soc(a_kwh), profile.kwh_to_soc(max(a_kwh, d_kwh)), kw)
         delta = minutes - stop.charge_minutes + 2 * (proj.off_route_km - here.off_route_km) / DETOUR_KMH * 60
-        result.append(Alternative(
-            charger=ch, power_kw=round(kw), delta_minutes=round(delta), detour_km=round(2 * proj.off_route_km, 1),
-            availability=availability(ch, depart_at, ctx.settings.availability_stale_after_min),
-        ))
+        result.append(
+            Alternative(
+                charger=ch,
+                power_kw=round(kw),
+                delta_minutes=round(delta),
+                detour_km=round(2 * proj.off_route_km, 1),
+                availability=availability(ch, depart_at, ctx.settings.availability_stale_after_min),
+            )
+        )
     return sorted(result, key=lambda a: a.delta_minutes)[:3]
 
 
@@ -533,16 +673,24 @@ async def _replace_bad_stops(ctx: AppContext, req: PlanRequest, plan: Plan, dept
         if stop.kind != "charge" or stop.pinned or stop.charger is None or stop.replaced_reason:
             continue
         excluded = _is_excluded(stop.charger, req)
+        weak = stop.power_kw is not None and stop.power_kw < req.preferences.min_charger_power_kw - 1
         av = stop.availability
         blocked = av.relevant and av.status in ("busy", "out_of_service")
-        if not (excluded or blocked):
+        if not (excluded or blocked or weak):
             continue
-        reason = "ausgeschlossen" if excluded else (
-            f"keine freien Stecker ({av.available}/{av.total})" if av.status == "busy" else "außer Betrieb")
+        if excluded:
+            reason = "ausgeschlossen"
+        elif weak:
+            reason = f"nur {stop.power_kw:.0f} kW"
+        else:
+            reason = f"keine freien Stecker ({av.available}/{av.total})" if av.status == "busy" else "außer Betrieb"
+        excluded = excluded or weak  # both must be replaced whatever the extra time
         options = [a for a in stop.alternatives if a.availability.status not in ("busy", "out_of_service")]
         best: Plan | None = None
         for alt in options[:2]:
-            pin = PinnedStop(charger_id=alt.charger.id, name=alt.charger.name, lat=alt.charger.lat, lon=alt.charger.lon, soft=True)
+            pin = PinnedStop(
+                charger_id=alt.charger.id, name=alt.charger.name, lat=alt.charger.lat, lon=alt.charger.lon, soft=True
+            )
             trial_req = req.model_copy(update={"pinned_stops": [*req.pinned_stops, pin]})
             try:
                 trial = await _plan(ctx, trial_req, depth + 1)
@@ -558,8 +706,7 @@ async def _replace_bad_stops(ctx: AppContext, req: PlanRequest, plan: Plan, dept
                     if s2.replaced_reason:
                         s2.replaced_reason = f"Statt {stop.name} ({reason}), {delta:+.0f} min."
                 return best
-            stop.warnings.append(
-                f"{stop.name}: {reason}. Beste Alternative wäre {delta:+.0f} min, daher beibehalten.")
+            stop.warnings.append(f"{stop.name}: {reason}. Beste Alternative wäre {delta:+.0f} min, daher beibehalten.")
         else:
             stop.warnings.append(f"{stop.name}: {reason}, keine brauchbare Alternative gefunden.")
         if excluded:

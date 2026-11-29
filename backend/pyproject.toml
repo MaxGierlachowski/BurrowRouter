@@ -1,7 +1,7 @@
 [project]
 name = "ps4-route"
 version = "0.1.0"
-description = "Add your description here"
+description = "PS4 Route backend: EV route planner for one Polestar 4"
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.14.0",
@@ -21,3 +21,25 @@ dev = [
     "ruff>=0.17.6",
     "types-pyyaml>=6.0.12.20261122",
 ]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "B904", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/assistant/prompt.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+plugins = ["pydantic.mypy"]

@@ -52,13 +52,15 @@ class Health:
         for name, entry in self._status.items():
             last_ok = entry.get("last_ok_at")
             last_err = entry.get("last_error_at")
-            ok = last_err is None or (isinstance(last_ok, datetime) and isinstance(last_err, datetime) and last_ok > last_err)
+            ok = last_err is None or (
+                isinstance(last_ok, datetime) and isinstance(last_err, datetime) and last_ok > last_err
+            )
             result.append(
                 ProviderStatus(
                     slot=self.slots.get(name, "?"),
                     name=name,
                     ok=ok,
-                    last_error=entry.get("last_error") if isinstance(entry.get("last_error"), str) else None,
+                    last_error=str(entry["last_error"]) if isinstance(entry.get("last_error"), str) else None,
                     last_error_at=last_err if isinstance(last_err, datetime) else None,
                     last_ok_at=last_ok if isinstance(last_ok, datetime) else None,
                     calls_today=self.db.budget_count(name),

@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PROVIDERS: ${PROVIDERS:-mock}
+      DATA_DIR: /data
+    ports:
+      - "8000:8000"
+    volumes:
+      - ps4route-data:/data
+      # edit the vehicle profile without rebuilding:
+      - ./backend/vehicle_profile.yaml:/app/vehicle_profile.yaml:ro
+
+volumes:
+  ps4route-data:

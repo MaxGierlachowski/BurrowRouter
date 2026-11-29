@@ -37,10 +37,16 @@ def build_context(settings: Settings, db: Database | None = None) -> AppContext:
         health.register(llm.name, "llm")
 
     return AppContext(
-        settings=settings, db=db, health=health, profile=profile,
+        settings=settings,
+        db=db,
+        health=health,
+        profile=profile,
         vehicle=VehicleService(vehicle, db, settings, health),
         chargers=ChargerService(chargers, db, settings, health),
-        routing=routing, places=places, geocoder=geocoder, llm=llm,
+        routing=routing,
+        places=places,
+        geocoder=geocoder,
+        llm=llm,
     )
 
 

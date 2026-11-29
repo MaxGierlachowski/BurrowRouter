@@ -16,6 +16,7 @@ class MockVehicle:
         self.location = LatLon(lat=48.2566, lon=16.3990)  # Wien Floridsdorf
         self.charging_state: ChargingState = "not_connected"
         self.measured_at = utcnow() - timedelta(minutes=4)
+        self.target_soc = 90.0
 
     def set_state(self, soc: float, location: LatLon | None, charging_state: ChargingState) -> None:
         self.soc = soc
@@ -31,7 +32,7 @@ class MockVehicle:
             range_km=round(kwh / 19.0 * 100),
             charging_state=self.charging_state,
             charge_power_kw=None,
-            target_soc_percent=90,
+            target_soc_percent=self.target_soc,
             location=self.location,
             location_measured_at=self.measured_at,
             online=True,
@@ -40,6 +41,9 @@ class MockVehicle:
             fetched_at=utcnow(),
             source="mock",
         )
+
+    async def set_target_soc(self, percent: int) -> None:
+        self.target_soc = float(percent)
 
     async def close(self) -> None:
         return None

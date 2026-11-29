@@ -28,8 +28,9 @@ def _with_av(ctx: AppContext, chargers: list[Charger]) -> list[ChargerWithAvaila
 
 
 @router.get("/chargers")
-async def chargers_bbox(bbox: str = Query(description="south,west,north,east"), min_kw: float = 0,
-                        ctx: AppContext = Depends(get_ctx)) -> list[ChargerWithAvailability]:
+async def chargers_bbox(
+    bbox: str = Query(description="south,west,north,east"), min_kw: float = 0, ctx: AppContext = Depends(get_ctx)
+) -> list[ChargerWithAvailability]:
     try:
         s, w, n, e = (float(x) for x in bbox.split(","))
     except ValueError:
@@ -40,8 +41,13 @@ async def chargers_bbox(bbox: str = Query(description="south,west,north,east"), 
 
 
 @router.get("/chargers/along")
-async def chargers_along(plan_id: str, leg: int | None = None, corridor_km: float = 5, min_kw: float | None = None,
-                         ctx: AppContext = Depends(get_ctx)) -> list[ChargerWithAvailability]:
+async def chargers_along(
+    plan_id: str,
+    leg: int | None = None,
+    corridor_km: float = 5,
+    min_kw: float | None = None,
+    ctx: AppContext = Depends(get_ctx),
+) -> list[ChargerWithAvailability]:
     plan = load_plan(ctx, plan_id)
     if leg is not None:
         if not 0 <= leg < len(plan.legs):
@@ -69,15 +75,17 @@ async def charger_detail(charger_id: str, ctx: AppContext = Depends(get_ctx)) ->
             break
     unique = {p.id: p for p in amenities}
     return ChargerDetail(
-        charger=charger, availability=availability(charger, None, ctx.settings.availability_stale_after_min),
+        charger=charger,
+        availability=availability(charger, None, ctx.settings.availability_stale_after_min),
         amenities=sorted(unique.values(), key=lambda p: p.distance_m or 0),
         usable_for_routing=charger.dc_kw() > 0,
     )
 
 
 @router.get("/places/near")
-async def places_near(lat: float, lon: float, q: str, radius_m: float = 300,
-                      ctx: AppContext = Depends(get_ctx)) -> list[Place]:
+async def places_near(
+    lat: float, lon: float, q: str, radius_m: float = 300, ctx: AppContext = Depends(get_ctx)
+) -> list[Place]:
     try:
         return await ctx.places.search_near(lat, lon, q, min(radius_m, 5000))
     except ProviderError as exc:

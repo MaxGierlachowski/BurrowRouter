@@ -1,0 +1,10 @@
+{"places": [
+  {"id": "ChIJmockMcD", "displayName": {"text": "McDonald's Ansfelden"}, "location": {"latitude": 48.20920, "longitude": 14.29100},
+   "formattedAddress": "Ansfelden", "types": ["fast_food_restaurant", "restaurant", "food"], "businessStatus": "OPERATIONAL",
+   "utcOffsetMinutes": 60,
+   "regularOpeningHours": {"periods": [
+     {"open": {"day": 1, "hour": 6, "minute": 0}, "close": {"day": 2, "hour": 1, "minute": 0}},
+     {"open": {"day": 2, "hour": 6, "minute": 0}, "close": {"day": 3, "hour": 1, "minute": 0}}]}},
+  {"id": "ChIJmockFar", "displayName": {"text": "McDonald's weit weg"}, "location": {"latitude": 48.25, "longitude": 14.40},
+   "types": ["restaurant"], "businessStatus": "OPERATIONAL"}
+]}

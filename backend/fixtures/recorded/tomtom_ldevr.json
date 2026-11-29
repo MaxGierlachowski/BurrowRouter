@@ -1,0 +1,36 @@
+{
+  "formatVersion": "0.0.12",
+  "routes": [
+    {
+      "summary": {
+        "lengthInMeters": 436200, "travelTimeInSeconds": 17520, "trafficDelayInSeconds": 120,
+        "batteryConsumptionInkWh": 96.4, "remainingChargeAtArrivalInkWh": 14.8, "totalChargingTimeInSeconds": 1980,
+        "departureTime": "2026-12-01T08:00:00+01:00", "arrivalTime": "2026-12-01T12:52:00+01:00"
+      },
+      "legs": [
+        {
+          "summary": {
+            "lengthInMeters": 182400, "travelTimeInSeconds": 6420, "batteryConsumptionInkWh": 39.1,
+            "remainingChargeAtArrivalInkWh": 12.1,
+            "chargingInformationAtEndOfLeg": {
+              "targetChargeInkWh": 62.0, "chargingTimeInSeconds": 1980,
+              "chargingParkUuid": "a4b60dff-b599-339a-0a1b-aae200153b86",
+              "chargingParkExternalId": "4e9989d7-0000-0000-0000-000000000000",
+              "chargingParkName": "IONITY Ansfelden", "chargingParkOperatorName": "IONITY",
+              "chargingParkLocation": {"coordinate": {"latitude": 48.208, "longitude": 14.292}, "city": "Ansfelden", "countryCode": "AT"},
+              "chargingParkPowerInkW": 350.0,
+              "chargingConnectionInfo": {"chargingPlugType": "Combo_to_IEC_62196_Type_2_Base", "chargingCurrentType": "Direct_Current", "chargingPowerInkW": 200.0},
+              "chargingStopType": "Auto_Generated"
+            }
+          },
+          "points": [{"latitude": 48.2082, "longitude": 16.3738}, {"latitude": 48.1880, "longitude": 15.6200}, {"latitude": 48.2080, "longitude": 14.2920}]
+        },
+        {
+          "summary": {"lengthInMeters": 253800, "travelTimeInSeconds": 9120, "batteryConsumptionInkWh": 47.2, "remainingChargeAtArrivalInkWh": 14.8},
+          "points": [{"latitude": 48.2080, "longitude": 14.2920}, {"latitude": 47.8300, "longitude": 13.0380}, {"latitude": 48.1351, "longitude": 11.5820}]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

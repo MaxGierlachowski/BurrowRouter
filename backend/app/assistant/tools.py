@@ -50,7 +50,9 @@ def availability_text(av: Availability) -> str:
 def plan_summary(plan: Plan) -> dict[str, Any]:
     if not plan.feasible:
         return {
-            "plan_id": plan.id, "feasible": False, "error": plan.error.message if plan.error else "unbekannt",
+            "plan_id": plan.id,
+            "feasible": False,
+            "error": plan.error.message if plan.error else "unbekannt",
             "suggestions": plan.error.suggestions if plan.error else [],
             "candidates": [clean(c.name) for c in plan.error.candidates] if plan.error else [],
         }
@@ -194,51 +196,118 @@ POSITION_HINT = {
 }
 
 TOOLS: list[dict[str, Any]] = [
-    {"name": "get_vehicle_status", "description": "Aktueller Akkustand, Reichweite, Ladezustand und Alter der Daten.",
-     "input_schema": _schema({}, [])},
-    {"name": "geocode", "description": "Ort oder Adresse suchen. Liefert Kandidaten mit Koordinaten.",
-     "input_schema": _schema({"query": {"type": "string"}}, ["query"])},
-    {"name": "get_plan", "description": "Kompakte Zusammenfassung eines Plans.",
-     "input_schema": _schema({"plan_id": {"type": "string"}}, ["plan_id"])},
-    {"name": "plan_route",
-     "description": "Neuen Plan berechnen (Vorschlag). Ohne origin startet er am Autostandort, ohne "
-                    "start_soc_percent mit dem Live-Akkustand.",
-     "input_schema": _schema({
-         "origin": {"type": "string"}, "destination": {"type": "string"},
-         "via": {"type": "array", "items": {"type": "string"}},
-         "start_soc_percent": {"type": "number"}, "depart_at": {"type": "string", "description": "ISO 8601"},
-         "preferences": {"type": "object", "properties": PREF_PROPS},
-     }, ["destination"])},
-    {"name": "find_chargers",
-     "description": "Ladestationen nahe einem Punkt (near: {lat, lon}) oder entlang eines Plan-Abschnitts "
-                    "(along_plan_leg: {plan_id, leg}).",
-     "input_schema": _schema({
-         "near": {"type": "object", "properties": {"lat": {"type": "number"}, "lon": {"type": "number"}}},
-         "along_plan_leg": {"type": "object", "properties": {"plan_id": {"type": "string"}, "leg": {"type": "integer"}}},
-         "min_kw": {"type": "number"}, "operator": {"type": "string"}, "max_detour_min": {"type": "number"},
-     }, [])},
-    {"name": "find_places_near", "description": "Orte wie McDonald's, Supermarkt oder Toilette im Umkreis.",
-     "input_schema": _schema({"lat": {"type": "number"}, "lon": {"type": "number"}, "query": {"type": "string"},
-                              "radius_m": {"type": "number"}}, ["lat", "lon", "query"])},
-    {"name": "find_chargers_with_amenity",
-     "description": "Ladestopp an einer Station mit einer Einrichtung (z. B. McDonald's) im Umkreis von 300 m "
-                    "suchen und als Vorschlag einplanen. Liefert den besten Vorschlag plus Alternativen.",
-     "input_schema": _schema({"plan_id": {"type": "string"}, "amenity_query": {"type": "string"},
-                              "position_hint": POSITION_HINT}, ["plan_id", "amenity_query"])},
-    {"name": "constrain_stop", "description": "Station als fixen Ladestopp einplanen (Vorschlag), optional mit Ladeziel.",
-     "input_schema": _schema({"plan_id": {"type": "string"}, "charger_id": {"type": "string"},
-                              "charge_to_percent": {"type": "number"}}, ["plan_id", "charger_id"])},
-    {"name": "remove_stop", "description": "Stopp entfernen (Vorschlag). Automatische Stopps werden dabei ausgeschlossen.",
-     "input_schema": _schema({"plan_id": {"type": "string"}, "stop_index": {"type": "integer"}}, ["plan_id", "stop_index"])},
-    {"name": "exclude_charger", "description": "Station für diesen Plan nie verwenden (Vorschlag).",
-     "input_schema": _schema({"plan_id": {"type": "string"}, "charger_id": {"type": "string"}}, ["plan_id", "charger_id"])},
-    {"name": "update_preferences",
-     "description": "Präferenzen ändern und neu planen (Vorschlag). changes darf Felder der Präferenzen sowie "
-                    "depart_at (ISO 8601) und start_soc_percent enthalten.",
-     "input_schema": _schema({"plan_id": {"type": "string"},
-                              "changes": {"type": "object", "properties": {
-                                  **PREF_PROPS, "depart_at": {"type": "string"}, "start_soc_percent": {"type": "number"}}}},
-                             ["plan_id", "changes"])},
+    {
+        "name": "get_vehicle_status",
+        "description": "Aktueller Akkustand, Reichweite, Ladezustand und Alter der Daten.",
+        "input_schema": _schema({}, []),
+    },
+    {
+        "name": "geocode",
+        "description": "Ort oder Adresse suchen. Liefert Kandidaten mit Koordinaten.",
+        "input_schema": _schema({"query": {"type": "string"}}, ["query"]),
+    },
+    {
+        "name": "get_plan",
+        "description": "Kompakte Zusammenfassung eines Plans.",
+        "input_schema": _schema({"plan_id": {"type": "string"}}, ["plan_id"]),
+    },
+    {
+        "name": "plan_route",
+        "description": "Neuen Plan berechnen (Vorschlag). Ohne origin startet er am Autostandort, ohne "
+        "start_soc_percent mit dem Live-Akkustand.",
+        "input_schema": _schema(
+            {
+                "origin": {"type": "string"},
+                "destination": {"type": "string"},
+                "via": {"type": "array", "items": {"type": "string"}},
+                "start_soc_percent": {"type": "number"},
+                "depart_at": {"type": "string", "description": "ISO 8601"},
+                "preferences": {"type": "object", "properties": PREF_PROPS},
+            },
+            ["destination"],
+        ),
+    },
+    {
+        "name": "find_chargers",
+        "description": "Ladestationen nahe einem Punkt (near: {lat, lon}) oder entlang eines Plan-Abschnitts "
+        "(along_plan_leg: {plan_id, leg}).",
+        "input_schema": _schema(
+            {
+                "near": {"type": "object", "properties": {"lat": {"type": "number"}, "lon": {"type": "number"}}},
+                "along_plan_leg": {
+                    "type": "object",
+                    "properties": {"plan_id": {"type": "string"}, "leg": {"type": "integer"}},
+                },
+                "min_kw": {"type": "number"},
+                "operator": {"type": "string"},
+                "max_detour_min": {"type": "number"},
+            },
+            [],
+        ),
+    },
+    {
+        "name": "find_places_near",
+        "description": "Orte wie McDonald's, Supermarkt oder Toilette im Umkreis.",
+        "input_schema": _schema(
+            {
+                "lat": {"type": "number"},
+                "lon": {"type": "number"},
+                "query": {"type": "string"},
+                "radius_m": {"type": "number"},
+            },
+            ["lat", "lon", "query"],
+        ),
+    },
+    {
+        "name": "find_chargers_with_amenity",
+        "description": "Ladestopp an einer Station mit einer Einrichtung (z. B. McDonald's) im Umkreis von 300 m "
+        "suchen und als Vorschlag einplanen. Liefert den besten Vorschlag plus Alternativen.",
+        "input_schema": _schema(
+            {"plan_id": {"type": "string"}, "amenity_query": {"type": "string"}, "position_hint": POSITION_HINT},
+            ["plan_id", "amenity_query"],
+        ),
+    },
+    {
+        "name": "constrain_stop",
+        "description": "Station als fixen Ladestopp einplanen (Vorschlag), optional mit Ladeziel.",
+        "input_schema": _schema(
+            {"plan_id": {"type": "string"}, "charger_id": {"type": "string"}, "charge_to_percent": {"type": "number"}},
+            ["plan_id", "charger_id"],
+        ),
+    },
+    {
+        "name": "remove_stop",
+        "description": "Stopp entfernen (Vorschlag). Automatische Stopps werden dabei ausgeschlossen.",
+        "input_schema": _schema(
+            {"plan_id": {"type": "string"}, "stop_index": {"type": "integer"}}, ["plan_id", "stop_index"]
+        ),
+    },
+    {
+        "name": "exclude_charger",
+        "description": "Station für diesen Plan nie verwenden (Vorschlag).",
+        "input_schema": _schema(
+            {"plan_id": {"type": "string"}, "charger_id": {"type": "string"}}, ["plan_id", "charger_id"]
+        ),
+    },
+    {
+        "name": "update_preferences",
+        "description": "Präferenzen ändern und neu planen (Vorschlag). changes darf Felder der Präferenzen sowie "
+        "depart_at (ISO 8601) und start_soc_percent enthalten.",
+        "input_schema": _schema(
+            {
+                "plan_id": {"type": "string"},
+                "changes": {
+                    "type": "object",
+                    "properties": {
+                        **PREF_PROPS,
+                        "depart_at": {"type": "string"},
+                        "start_soc_percent": {"type": "number"},
+                    },
+                },
+            },
+            ["plan_id", "changes"],
+        ),
+    },
 ]
 
 
@@ -256,8 +325,10 @@ class ToolRunner:
     async def run(self, name: str, raw: dict[str, Any]) -> tuple[dict[str, Any], bool]:
         signature = f"{name}:{json.dumps(raw, sort_keys=True, default=str)}"
         if signature in self._failed:
-            return {"error": "Dieser Aufruf ist gerade mit denselben Parametern fehlgeschlagen. Nicht wiederholen, "
-                             "sondern dem Nutzer den Fehler erklären."}, True
+            return {
+                "error": "Dieser Aufruf ist gerade mit denselben Parametern fehlgeschlagen. Nicht wiederholen, "
+                "sondern dem Nutzer den Fehler erklären."
+            }, True
         handler = getattr(self, f"_t_{name}", None)
         if handler is None:
             return {"error": f"Unbekanntes Tool {name}."}, True
@@ -291,8 +362,12 @@ class ToolRunner:
             reference = self.base or base
             if reference is not None:
                 d = diff_plans(reference, plan)
-                summary["diff"] = {"summary": d.summary, "delta_total_min": d.delta_total_minutes,
-                                   "delta_arrival_soc_percent": d.delta_arrival_soc_percent, "stops_delta": d.stops_delta}
+                summary["diff"] = {
+                    "summary": d.summary,
+                    "delta_total_min": d.delta_total_minutes,
+                    "delta_arrival_soc_percent": d.delta_arrival_soc_percent,
+                    "stops_delta": d.stops_delta,
+                }
         else:
             summary["note"] = "Nicht machbar, daher kein Vorschlag erstellt."
         return summary
@@ -313,9 +388,14 @@ class ToolRunner:
 
     async def _t_get_vehicle_status(self, raw: dict[str, Any]) -> dict[str, Any]:
         st = await self.ctx.vehicle.status()
-        return {"soc_percent": st.soc_percent, "range_km": st.range_km, "charging_state": st.charging_state,
-                "age_minutes": round(st.age_minutes) if st.age_minutes is not None else None,
-                "source": st.source, "stale": st.stale}
+        return {
+            "soc_percent": st.soc_percent,
+            "range_km": st.range_km,
+            "charging_state": st.charging_state,
+            "age_minutes": round(st.age_minutes) if st.age_minutes is not None else None,
+            "source": st.source,
+            "stale": st.stale,
+        }
 
     async def _t_geocode(self, raw: dict[str, Any]) -> dict[str, Any]:
         args = GeocodeInput.model_validate(raw)
@@ -330,8 +410,10 @@ class ToolRunner:
         prefs = self.base.request.preferences.model_dump() if self.base else {}
         req = PlanRequest(
             origin=Waypoint(query=args.origin) if args.origin else None,
-            destination=Waypoint(query=args.destination), via=[Waypoint(query=v) for v in args.via],
-            start_soc_percent=args.start_soc_percent, depart_at=args.depart_at,
+            destination=Waypoint(query=args.destination),
+            via=[Waypoint(query=v) for v in args.via],
+            start_soc_percent=args.start_soc_percent,
+            depart_at=args.depart_at,
             preferences=Preferences.model_validate({**prefs, **args.preferences}),
         )
         return await self._propose(self.base, req)
@@ -364,24 +446,37 @@ class ToolRunner:
     async def _t_find_places_near(self, raw: dict[str, Any]) -> dict[str, Any]:
         args = PlacesInput.model_validate(raw)
         found = await self.ctx.places.search_near(args.lat, args.lon, args.query, args.radius_m)
-        return {"places": [{"name": clean(p.name), "distance_m": p.distance_m, "open": p.open_at_arrival} for p in found[:8]]}
+        return {
+            "places": [
+                {"name": clean(p.name), "distance_m": p.distance_m, "open": p.open_at_arrival} for p in found[:8]
+            ]
+        }
 
     async def _t_find_chargers_with_amenity(self, raw: dict[str, Any]) -> dict[str, Any]:
         args = AmenityInput.model_validate(raw)
         plan = self._plan(args.plan_id)
         hint = {k: v for k, v in args.position_hint.model_dump().items() if v is not None} or {"fraction_of_route": 0.5}
         res = await find_amenity_stop(self.ctx, plan, args.amenity_query, hint)
-        out: dict[str, Any] = {"found": res.found, "message": res.message, "search_window_km": list(res.window_km),
-                               "radius_m": res.radius_m, "attempts": res.attempts}
+        out: dict[str, Any] = {
+            "found": res.found,
+            "message": res.message,
+            "search_window_km": list(res.window_km),
+            "radius_m": res.radius_m,
+            "attempts": res.attempts,
+        }
         reference = self.base or plan
 
         def describe(c: Any) -> dict[str, Any]:
             stop = next((s for s in c.plan.stops if s.charger and s.charger.id == c.charger.id), None)
             d = diff_plans(reference, c.plan)
             return {
-                "plan_id": c.plan.id, "charger_id": c.charger.id, "charger": clean(c.charger.name),
-                "operator": clean(c.charger.operator), "max_kw": round(c.charger.dc_kw()),
-                "amenity": clean(c.place.name), "amenity_distance_m": c.place.distance_m,
+                "plan_id": c.plan.id,
+                "charger_id": c.charger.id,
+                "charger": clean(c.charger.name),
+                "operator": clean(c.charger.operator),
+                "max_kw": round(c.charger.dc_kw()),
+                "amenity": clean(c.place.name),
+                "amenity_distance_m": c.place.distance_m,
                 "km": round(stop.distance_from_start_km) if stop else round(c.km),
                 "arrival_soc_percent": round(stop.arrival_soc_percent) if stop else None,
                 "departure_soc_percent": round(stop.departure_soc_percent) if stop else None,
@@ -389,8 +484,11 @@ class ToolRunner:
                 "availability": availability_text(stop.availability) if stop else "unbekannt",
                 "destination_arrival_soc_percent": round(c.plan.arrival_soc_percent or 0),
                 "total_min": round(c.plan.total_minutes),
-                "diff": {"summary": d.summary, "delta_total_min": d.delta_total_minutes,
-                         "delta_arrival_soc_percent": d.delta_arrival_soc_percent},
+                "diff": {
+                    "summary": d.summary,
+                    "delta_total_min": d.delta_total_minutes,
+                    "delta_arrival_soc_percent": d.delta_arrival_soc_percent,
+                },
             }
 
         if res.best and res.best.plan:
@@ -403,7 +501,9 @@ class ToolRunner:
         args = ConstrainInput.model_validate(raw)
         plan = self._plan(args.plan_id)
         ch = self._known_charger(plan, args.charger_id)
-        return await self._propose(plan, derive.pin_charger(plan, ch.id, ch.name, ch.lat, ch.lon, args.charge_to_percent))
+        return await self._propose(
+            plan, derive.pin_charger(plan, ch.id, ch.name, ch.lat, ch.lon, args.charge_to_percent)
+        )
 
     async def _t_remove_stop(self, raw: dict[str, Any]) -> dict[str, Any]:
         args = RemoveStopInput.model_validate(raw)
@@ -423,6 +523,15 @@ class ToolRunner:
 
 
 ToolName = Literal[
-    "get_vehicle_status", "geocode", "get_plan", "plan_route", "find_chargers", "find_places_near",
-    "find_chargers_with_amenity", "constrain_stop", "remove_stop", "exclude_charger", "update_preferences",
+    "get_vehicle_status",
+    "geocode",
+    "get_plan",
+    "plan_route",
+    "find_chargers",
+    "find_places_near",
+    "find_chargers_with_amenity",
+    "constrain_stop",
+    "remove_stop",
+    "exclude_charger",
+    "update_preferences",
 ]

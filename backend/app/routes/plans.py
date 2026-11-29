@@ -56,17 +56,24 @@ async def plan_versions(plan_id: str, ctx: AppContext = Depends(get_ctx)) -> lis
     for row in rows:
         p = ctx.db.get_plan(row["id"])
         if p:
-            result.append(PlanVersion(
-                id=p.id, version=p.version, status=p.status, created_at=p.created_at.isoformat(),
-                arrival_soc_percent=p.arrival_soc_percent, total_minutes=p.total_minutes,
-                stops=sum(1 for s in p.stops if s.kind == "charge"),
-            ))
+            result.append(
+                PlanVersion(
+                    id=p.id,
+                    version=p.version,
+                    status=p.status,
+                    created_at=p.created_at.isoformat(),
+                    arrival_soc_percent=p.arrival_soc_percent,
+                    total_minutes=p.total_minutes,
+                    stops=sum(1 for s in p.stops if s.kind == "charge"),
+                )
+            )
     return result
 
 
 @router.post("/plans/{plan_id}/replan")
-async def replan(plan_id: str, body: ReplanRequest = Body(default_factory=ReplanRequest),
-                 ctx: AppContext = Depends(get_ctx)) -> Plan:
+async def replan(
+    plan_id: str, body: ReplanRequest = Body(default_factory=ReplanRequest), ctx: AppContext = Depends(get_ctx)
+) -> Plan:
     plan = load_plan(ctx, plan_id)
     if body.from_current_position:
         status = await ctx.vehicle.status(refresh=True)
@@ -99,8 +106,9 @@ async def deactivate(plan_id: str, ctx: AppContext = Depends(get_ctx)) -> Plan:
 
 
 @router.post("/plans/{plan_id}/stops/{index}/pin")
-async def pin(plan_id: str, index: int, body: PinBody = Body(default_factory=PinBody),
-              ctx: AppContext = Depends(get_ctx)) -> Plan:
+async def pin(
+    plan_id: str, index: int, body: PinBody = Body(default_factory=PinBody), ctx: AppContext = Depends(get_ctx)
+) -> Plan:
     plan = load_plan(ctx, plan_id)
     try:
         req = derive.pin_stop(plan, index, body.charge_to_percent)

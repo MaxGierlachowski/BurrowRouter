@@ -19,12 +19,26 @@ def diff_plans(base: Plan, proposed: Plan) -> PlanDiff:
     for stop in proposed.stops:
         twin = _match(stop, base.stops)
         if twin is None:
-            changes.append(StopChange(change="added", name=stop.name,
-                                      detail=f"{stop.arrival_soc_percent:.0f} % → {stop.departure_soc_percent:.0f} %, {stop.charge_minutes:.0f} min"))
-        elif abs(twin.charge_minutes - stop.charge_minutes) >= 1 or abs(twin.departure_soc_percent - stop.departure_soc_percent) >= 1:
-            changes.append(StopChange(change="changed", name=stop.name,
-                                      detail=f"Laden bis {stop.departure_soc_percent:.0f} % statt {twin.departure_soc_percent:.0f} %, "
-                                             f"{stop.charge_minutes:.0f} statt {twin.charge_minutes:.0f} min"))
+            changes.append(
+                StopChange(
+                    change="added",
+                    name=stop.name,
+                    detail=f"{stop.arrival_soc_percent:.0f} % → {stop.departure_soc_percent:.0f} %, "
+                    f"{stop.charge_minutes:.0f} min",
+                )
+            )
+        elif (
+            abs(twin.charge_minutes - stop.charge_minutes) >= 1
+            or abs(twin.departure_soc_percent - stop.departure_soc_percent) >= 1
+        ):
+            changes.append(
+                StopChange(
+                    change="changed",
+                    name=stop.name,
+                    detail=f"Laden bis {stop.departure_soc_percent:.0f} % statt {twin.departure_soc_percent:.0f} %, "
+                    f"{stop.charge_minutes:.0f} statt {twin.charge_minutes:.0f} min",
+                )
+            )
     for stop in base.stops:
         if _match(stop, proposed.stops) is None:
             changes.append(StopChange(change="removed", name=stop.name, detail="entfällt"))
@@ -48,8 +62,13 @@ def diff_plans(base: Plan, proposed: Plan) -> PlanDiff:
     if proposed.arrival_soc_percent is not None and base.arrival_soc_percent is not None:
         parts.append(f"Ankunft {proposed.arrival_soc_percent:.0f} % statt {base.arrival_soc_percent:.0f} %")
     return PlanDiff(
-        base_plan_id=base.id, proposed_plan_id=proposed.id, summary=" · ".join(parts), stops_delta=stops_delta,
-        delta_total_minutes=delta_min, delta_arrival_soc_percent=delta_soc,
-        base_arrival_soc_percent=base.arrival_soc_percent, proposed_arrival_soc_percent=proposed.arrival_soc_percent,
+        base_plan_id=base.id,
+        proposed_plan_id=proposed.id,
+        summary=" · ".join(parts),
+        stops_delta=stops_delta,
+        delta_total_minutes=delta_min,
+        delta_arrival_soc_percent=delta_soc,
+        base_arrival_soc_percent=base.arrival_soc_percent,
+        proposed_arrival_soc_percent=proposed.arrival_soc_percent,
         changes=changes,
     )

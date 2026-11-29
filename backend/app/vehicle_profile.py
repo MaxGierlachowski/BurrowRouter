@@ -38,12 +38,15 @@ class VehicleProfile(BaseModel):
                 return 1 + row.percent / 100
         return 1.0
 
+    def drive_consumption_at(self, speed_kmh: float, temp_c: float) -> float:
+        """kWh/100 km for driving only (no auxiliaries), including the cold surcharge."""
+        table = sorted(self.consumption_kwh_per_100km.items())
+        return _interpolate(table, speed_kmh) * self.surcharge_factor(temp_c)
+
     def consumption_at(self, speed_kmh: float, temp_c: float) -> float:
         """kWh/100 km at a constant speed including auxiliaries and the cold surcharge."""
-        table = sorted(self.consumption_kwh_per_100km.items())
-        base = _interpolate(table, speed_kmh)
-        aux = self.auxiliary_kw / max(speed_kmh, 10) * 100
-        return (base + aux) * self.surcharge_factor(temp_c)
+        aux = self.auxiliary_kw / max(speed_kmh, 10) * 100 * self.surcharge_factor(temp_c)
+        return self.drive_consumption_at(speed_kmh, temp_c) + aux
 
     def curve_kw(self, soc_percent: float) -> float:
         return _interpolate(self.charge_curve, soc_percent)

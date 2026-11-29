@@ -29,9 +29,13 @@ async def check(ctx: AppContext, plan: Plan, status: VehicleStatus) -> LiveState
     alerts: list[LiveAlert] = []
     charging = status.charging_state == "charging"
     if state.deviation_percent is not None and state.deviation_percent < -DEVIATION_ALERT_PP and not charging:
-        alerts.append(LiveAlert(code="soc_below_forecast",
-                                message=f"Akku sinkt schneller als geplant: {status.soc_percent:.0f} % statt "
-                                        f"{predicted:.0f} % laut Plan."))
+        alerts.append(
+            LiveAlert(
+                code="soc_below_forecast",
+                message=f"Akku sinkt schneller als geplant: {status.soc_percent:.0f} % statt "
+                f"{predicted:.0f} % laut Plan.",
+            )
+        )
     ahead = [s for s in plan.stops if s.kind == "charge" and s.distance_from_start_km > km + 0.5]
     if ahead:
         nxt = ahead[0]
@@ -40,8 +44,12 @@ async def check(ctx: AppContext, plan: Plan, status: VehicleStatus) -> LiveState
             arrival = status.soc_percent - (predicted - nxt.arrival_soc_percent)
             state.predicted_arrival_soc_next_stop = round(arrival, 1)
             if arrival < plan.request.preferences.min_soc_at_stop_percent:
-                alerts.append(LiveAlert(code="next_stop_below_min",
-                                        message=f"Ankunft an {nxt.name} voraussichtlich nur mit {arrival:.0f} %."))
+                alerts.append(
+                    LiveAlert(
+                        code="next_stop_below_min",
+                        message=f"Ankunft an {nxt.name} voraussichtlich nur mit {arrival:.0f} %.",
+                    )
+                )
         if nxt.charger:
             fresh = await ctx.chargers.refresh(nxt.charger)
             av = availability(fresh, None, ctx.settings.availability_stale_after_min)
@@ -49,8 +57,9 @@ async def check(ctx: AppContext, plan: Plan, status: VehicleStatus) -> LiveState
                 text = "alle Stecker belegt" if av.status == "busy" else "außer Betrieb"
                 alerts.append(LiveAlert(code="next_stop_unavailable", message=f"{nxt.name}: {text}."))
     state.alerts = alerts
-    ctx.db.add_live_check(plan.id, {**state.model_dump(mode="json"), "lat": status.location.lat,
-                                    "lon": status.location.lon})
+    ctx.db.add_live_check(
+        plan.id, {**state.model_dump(mode="json"), "lat": status.location.lat, "lon": status.location.lon}
+    )
     return state
 
 

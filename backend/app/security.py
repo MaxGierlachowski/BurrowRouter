@@ -10,15 +10,19 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 bearer = HTTPBearer(auto_error=False)
 
 SECRET_PATTERNS = [
-    re.compile(r"(?i)(authorization|password|passwd|token|api[_-]?key|apikey|secret|key)(\"?\s*[:=]\s*\"?)([^\s\"',&]+)"),
     re.compile(r"(?i)(bearer\s+)([A-Za-z0-9._\-]+)"),
+    re.compile(
+        r"(?i)(authorization|password|passwd|token|api[_-]?key|apikey|secret|key)(\"?\s*[:=]\s*\"?)([^\s\"',&]+)"
+    ),
     re.compile(r"(?i)(x-goog-api-key\W+)([^\s\"',]+)"),
 ]
 
 
 def redact(text: str) -> str:
     for pattern in SECRET_PATTERNS:
-        text = pattern.sub(lambda m: m.group(1) + (m.group(2) if m.lastindex and m.lastindex >= 3 else "") + "***", text)
+        text = pattern.sub(
+            lambda m: m.group(1) + (m.group(2) if m.lastindex and m.lastindex >= 3 else "") + "***", text
+        )
     return text
 
 

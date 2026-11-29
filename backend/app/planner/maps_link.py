@@ -47,6 +47,7 @@ def next_stop_link(plan: Plan, from_index: int = 0) -> MapsLink | None:
     target = plan.stops[from_index] if from_index < len(plan.stops) else plan.destination
     if target is None:
         return None
-    url = ("https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination="
-           + quote(_coord(target.lat, target.lon), safe=""))
+    url = "https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination=" + quote(
+        _coord(target.lat, target.lon), safe=""
+    )
     return MapsLink(url=url, part=1, parts=1, label=f"Navigation zu {target.name}", waypoints=[])

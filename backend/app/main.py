@@ -56,8 +56,9 @@ app = FastAPI(title="PS4 Route", version="0.1.0", lifespan=lifespan)
 
 _origins = [o.strip() for o in get_settings().cors_origins.split(",") if o.strip()]
 if _origins:
-    app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["*"],
-                       allow_headers=["Authorization", "Content-Type"])
+    app.add_middleware(
+        CORSMiddleware, allow_origins=_origins, allow_methods=["*"], allow_headers=["Authorization", "Content-Type"]
+    )
 
 
 @app.get("/health", tags=["misc"])

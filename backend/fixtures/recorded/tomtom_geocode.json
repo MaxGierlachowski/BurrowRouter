@@ -1,0 +1,5 @@
+{"summary": {"query": "graz", "numResults": 2},
+ "results": [
+  {"type": "Geography", "score": 7.91, "address": {"freeformAddress": "Graz, Steiermark", "countryCode": "AT"}, "position": {"lat": 47.07068, "lon": 15.43952}},
+  {"type": "Street", "score": 3.12, "address": {"freeformAddress": "Grazer Straße, 8200 Gleisdorf", "countryCode": "AT"}, "position": {"lat": 47.10391, "lon": 15.70122}}
+ ]}

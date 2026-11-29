@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     cache_availability_ttl_s: int = 120
     budget_tomtom_ldevr_per_day: int = 80
     budget_tomtom_other_per_day: int = 500
-    budget_google_per_day: int = 40
+    budget_google_per_day: int = 150
     budget_ocm_per_day: int = 500
 
     # Assistant

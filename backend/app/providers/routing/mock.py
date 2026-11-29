@@ -136,15 +136,19 @@ class MockRouting:
                 if km <= pos_km + 1:
                     continue
                 need = (
-                    at(km, e_cum) - at(pos_km, e_cum)
-                    + self._detour_energy(last_off, req) + self._detour_energy(off, req)
+                    at(km, e_cum)
+                    - at(pos_km, e_cum)
+                    + self._detour_energy(last_off, req)
+                    + self._detour_energy(off, req)
                 )
                 if need <= kwh - req.min_kwh_at_stop:
                     reachable.append((km, off, ch, kw, need))
             if not reachable:
                 ahead = [c for c in candidates if c[0] > pos_km + 1]
                 code = "soc_too_low" if not stops and ahead else "unreachable"
-                raise RoutingError(code, _gap_message(code, at(pos_km, r_cum), r_cum[-1]), {"at_km": round(at(pos_km, r_cum))})
+                raise RoutingError(
+                    code, _gap_message(code, at(pos_km, r_cum), r_cum[-1]), {"at_km": round(at(pos_km, r_cum))}
+                )
             farthest = max(r[0] for r in reachable)
             km, off, ch, kw, need = max((r for r in reachable if r[0] >= farthest - 60), key=lambda r: (r[3], r[0]))
             arrival = kwh - need
@@ -155,9 +159,17 @@ class MockRouting:
             )
             stops.append(
                 RoutedStop(
-                    lat=ch.lat, lon=ch.lon, name=ch.name, operator=ch.operator, provider_id=ch.id,
-                    power_kw=kw, connector_type="CCS2", arrival_kwh=arrival, departure_kwh=departure,
-                    charge_minutes=minutes, km_from_leg_start=at(km, r_cum) + extra_km + off,
+                    lat=ch.lat,
+                    lon=ch.lon,
+                    name=ch.name,
+                    operator=ch.operator,
+                    provider_id=ch.id,
+                    power_kw=kw,
+                    connector_type="CCS2",
+                    arrival_kwh=arrival,
+                    departure_kwh=departure,
+                    charge_minutes=minutes,
+                    km_from_leg_start=at(km, r_cum) + extra_km + off,
                     drive_minutes_from_leg_start=at(km, t_cum) + extra_min + off / DETOUR_SPEED_KMH * 60,
                 )
             )

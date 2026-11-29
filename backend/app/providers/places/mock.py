@@ -8,10 +8,24 @@ from app.models import Place
 from app.providers.fixtures import load
 
 SYNONYMS = {
-    "mäci": "mcdonalds", "maci": "mcdonalds", "mcd": "mcdonalds", "mcdonald": "mcdonalds",
-    "mcdonalds": "mcdonalds", "klo": "toilet", "toilette": "toilet", "wc": "toilet", "toiletten": "toilet",
-    "supermarkt": "supermarket", "einkaufen": "supermarket", "burger": "fast_food", "kaffee": "cafe",
-    "café": "cafe", "essen": "essen", "restaurant": "restaurant", "billa": "billa", "spar": "spar",
+    "mäci": "mcdonalds",
+    "maci": "mcdonalds",
+    "mcd": "mcdonalds",
+    "mcdonald": "mcdonalds",
+    "mcdonald's": "mcdonalds",
+    "mcdonalds": "mcdonalds",
+    "klo": "toilet",
+    "toilette": "toilet",
+    "wc": "toilet",
+    "toiletten": "toilet",
+    "supermarkt": "supermarket",
+    "einkaufen": "supermarket",
+    "kaffee": "cafe",
+    "café": "cafe",
+    "essen": "essen",
+    "restaurant": "restaurant",
+    "billa": "billa",
+    "spar": "spar",
 }
 
 
@@ -41,8 +55,15 @@ class MockPlaces:
                 open_at = raw["open_from"] <= hour < raw["open_to"]
             result.append(
                 Place(
-                    id=f"mock:{raw['id']}", source="mock", name=raw["name"], lat=raw["lat"], lon=raw["lon"],
-                    address=raw["address"], distance_m=round(dist), open_at_arrival=open_at, types=raw["types"],
+                    id=f"mock:{raw['id']}",
+                    source="mock",
+                    name=raw["name"],
+                    lat=raw["lat"],
+                    lon=raw["lon"],
+                    address=raw["address"],
+                    distance_m=round(dist),
+                    open_at_arrival=open_at,
+                    types=raw["types"],
                 )
             )
         return sorted(result, key=lambda p: p.distance_m or 0)

@@ -1,7 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
 
 from app.context import AppContext
 from app.models import LatLon, ManualSocRequest, MockVehicleRequest, VehicleStatus
+from app.providers.health import ProviderError
 from app.providers.vehicle.mock import MockVehicle
 from app.routes.deps import get_ctx
 from app.vehicle_profile import VehicleProfile
@@ -34,3 +36,22 @@ async def set_mock_vehicle(body: MockVehicleRequest, ctx: AppContext = Depends(g
     provider.set_state(body.soc_percent, location, body.charging_state)
     await ctx.vehicle.ingest(await provider.fetch())
     return await ctx.vehicle.status()
+
+
+class TargetSocBody(BaseModel):
+    percent: int = Field(ge=50, le=100)
+
+
+@router.post("/vehicle/target-soc")
+async def set_target_soc(body: TargetSocBody, ctx: AppContext = Depends(get_ctx)) -> dict[str, object]:
+    """Optional write access, off unless FEATURE_SET_TARGET_SOC=true."""
+    if not ctx.settings.feature_set_target_soc:
+        raise HTTPException(403, "Ladeziel setzen ist deaktiviert (FEATURE_SET_TARGET_SOC).")
+    setter = getattr(ctx.vehicle.provider, "set_target_soc", None)
+    if setter is None:
+        raise HTTPException(400, "Der Fahrzeug-Provider unterstützt das nicht.")
+    try:
+        await setter(body.percent)
+    except ProviderError as exc:
+        raise HTTPException(502, exc.message)
+    return {"ok": True, "target_soc_percent": body.percent}

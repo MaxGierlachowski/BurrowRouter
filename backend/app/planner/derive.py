@@ -24,19 +24,26 @@ def pin_stop(plan: Plan, index: int, charge_to_percent: float | None = None) -> 
         raise DeriveError("Nur Ladestopps können fixiert werden.")
     req = base_request(plan)
     req.pinned_stops = [p for p in req.pinned_stops if p.charger_id != stop.charger.id]
-    req.pinned_stops.append(PinnedStop(
-        charger_id=stop.charger.id, name=stop.charger.name, lat=stop.charger.lat, lon=stop.charger.lon,
-        charge_to_percent=charge_to_percent,
-    ))
+    req.pinned_stops.append(
+        PinnedStop(
+            charger_id=stop.charger.id,
+            name=stop.charger.name,
+            lat=stop.charger.lat,
+            lon=stop.charger.lon,
+            charge_to_percent=charge_to_percent,
+        )
+    )
     return req
 
 
-def pin_charger(plan: Plan, charger_id: str, name: str, lat: float, lon: float,
-                charge_to_percent: float | None = None) -> PlanRequest:
+def pin_charger(
+    plan: Plan, charger_id: str, name: str, lat: float, lon: float, charge_to_percent: float | None = None
+) -> PlanRequest:
     req = base_request(plan)
     req.pinned_stops = [p for p in req.pinned_stops if p.charger_id != charger_id]
-    req.pinned_stops.append(PinnedStop(charger_id=charger_id, name=name, lat=lat, lon=lon,
-                                       charge_to_percent=charge_to_percent))
+    req.pinned_stops.append(
+        PinnedStop(charger_id=charger_id, name=name, lat=lat, lon=lon, charge_to_percent=charge_to_percent)
+    )
     req.excluded_chargers = [e for e in req.excluded_chargers if e.charger_id != charger_id]
     return req
 

@@ -8,7 +8,7 @@ from typing import Any
 from app.config import Settings
 from app.db import Database, utcnow
 from app.geo import Point, bbox_around, haversine_km, project
-from app.models import Availability, Charger, Connector
+from app.models import Availability, AvailabilityStatus, Charger, Connector
 from app.providers.chargers.base import ChargerProvider
 from app.providers.health import Health, ProviderError
 
@@ -89,8 +89,7 @@ class ChargerService:
                 continue
             self._cache_set(provider, pkey, result)
             lists.append(result)
-        merged = [normalize(c) for c in merge(lists)]
-        merged = [c for c in merged if c is not None]
+        merged = [c for c in (normalize(ch) for ch in merge(lists)) if c is not None]
         for c in merged:
             self.seen[c.id] = c
         return merged
@@ -171,8 +170,10 @@ def merge(lists: list[list[Charger]]) -> list[Charger]:
 
 def _combine(a: Charger, b: Charger) -> Charger:
     newer = b if _ts(b.availability_updated_at) > _ts(a.availability_updated_at) else a
-    connectors = newer.connectors if any(c.available_count is not None for c in newer.connectors) else (
-        a.connectors or b.connectors
+    connectors = (
+        newer.connectors
+        if any(c.available_count is not None for c in newer.connectors)
+        else (a.connectors or b.connectors)
     )
     return a.model_copy(
         update={
@@ -205,6 +206,7 @@ def availability(
     oos = sum(c.out_of_service_count or 0 for c in usable)
     updated = charger.availability_updated_at
     age = (now - updated).total_seconds() / 60 if updated else None
+    status: AvailabilityStatus
     if total - oos <= 0:
         status = "out_of_service"
     elif free == 0:

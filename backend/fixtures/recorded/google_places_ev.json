@@ -1,0 +1,14 @@
+{"places": [
+  {"id": "ChIJmockIONITYAnsfelden", "displayName": {"text": "IONITY Ansfelden", "languageCode": "de"},
+   "formattedAddress": "A1, 4052 Ansfelden, Österreich", "location": {"latitude": 48.20795, "longitude": 14.29201},
+   "businessStatus": "OPERATIONAL",
+   "regularOpeningHours": {"periods": [{"open": {"day": 0, "hour": 0, "minute": 0}}]},
+   "evChargeOptions": {"connectorCount": 6, "connectorAggregation": [
+     {"type": "EV_CONNECTOR_TYPE_CCS_COMBO_2", "maxChargeRateKw": 350, "count": 6, "availableCount": 2, "outOfServiceCount": 1,
+      "availabilityLastUpdateTime": "2026-12-01T07:58:00Z"}]}},
+  {"id": "ChIJmockHotel", "displayName": {"text": "Hotel Lade (Gäste)"}, "location": {"latitude": 48.21, "longitude": 14.30},
+   "businessStatus": "OPERATIONAL",
+   "evChargeOptions": {"connectorCount": 2, "connectorAggregation": [{"type": "EV_CONNECTOR_TYPE_TYPE_2", "maxChargeRateKw": 11, "count": 2}]}},
+  {"id": "ChIJmockClosed", "displayName": {"text": "Geschlossen"}, "location": {"latitude": 48.22, "longitude": 14.31},
+   "businessStatus": "CLOSED_PERMANENTLY", "evChargeOptions": {"connectorAggregation": []}}
+]}
